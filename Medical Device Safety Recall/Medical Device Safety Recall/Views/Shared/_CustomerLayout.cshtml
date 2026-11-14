@@ -1,0 +1,89 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Medical Device Safety Recall</title>
+
+    <link rel="stylesheet"
+          href="~/css/dashboard.css"
+          asp-append-version="true" />
+</head>
+<body>
+
+    <div class="portal">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">♥</div>
+                <div>
+                    <strong>Medical Device</strong>
+                    <span>Safety Recall</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a asp-controller="CustomerAccess"
+                   asp-action="Index"
+                   class="nav-link active">
+                    <span>⌂</span> Dashboard
+                </a>
+
+                <a asp-controller="CustomerAccess"
+                   asp-action="Index"
+                   class="nav-link">
+                    <span>▤</span> My Findings
+                </a>
+
+                <a asp-controller="CustomerAccess"
+                   asp-action="Notices"
+                   class="nav-link">
+                    <span>♧</span> Notices
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                Medical Device Safety Portal
+            </div>
+
+        </aside>
+
+        <!-- Main Area -->
+        <main class="main-area">
+
+            <header class="topbar">
+                <div class="topbar-left">
+                    <span class="menu-icon">☰</span>
+                    <span class="portal-title">
+                        Customer Portal
+                    </span>
+                </div>
+
+                <div class="profile">
+                    <span class="notification-icon">♧</span>
+                    <div class="avatar">C</div>
+                    <span>Customer</span>
+                </div>
+            </header>
+
+            <section class="page-content">
+                @RenderBody()
+            </section>
+
+            <footer class="portal-footer">
+                © 2026 Medical Device Safety Recall
+            </footer>
+
+        </main>
+
+    </div>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>
