@@ -1,5 +1,149 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
+﻿@{
+    Layout = "_CustomerLayout";
+    ViewData["Title"] = "Safety and Recall Notices";
 }
+
+<div class="dashboard-heading">
+    <div>
+        <h1>Safety and Recall Notices</h1>
+        <p>
+            Review safety and recall information shared by the company.
+        </p>
+    </div>
+</div>
+
+<!-- Notice Statistics -->
+<div class="stats-grid">
+
+    <div class="stat-card blue-card">
+        <div class="stat-icon">!</div>
+        <div>
+            <h2>2</h2>
+            <p>Safety Notices</p>
+        </div>
+    </div>
+
+    <div class="stat-card red-card">
+        <div class="stat-icon">⚠</div>
+        <div>
+            <h2>1</h2>
+            <p>Recall Notices</p>
+        </div>
+    </div>
+
+    <div class="stat-card green-card">
+        <div class="stat-icon">✓</div>
+        <div>
+            <h2>3</h2>
+            <p>Total Notices</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- Safety Notices -->
+<section class="content-card notices-section">
+
+    <div class="section-heading">
+        <div>
+            <h3>Safety Notices</h3>
+            <p>Important medical device safety information</p>
+        </div>
+
+        <span class="notice-type safety-label">
+            Safety
+        </span>
+    </div>
+
+    <div class="notice-list">
+
+        <div class="notice-item safety-item">
+
+            <div class="notice-symbol">!</div>
+
+            <div class="notice-details">
+                <h4>Software Update Required</h4>
+
+                <p>
+                    Review the software update information
+                    provided by the company.
+                </p>
+
+                <small>Example notice date: 13 November 2026</small>
+            </div>
+
+            <span class="notice-type safety-label">
+                Safety
+            </span>
+
+        </div>
+
+        <div class="notice-item safety-item">
+
+            <div class="notice-symbol">!</div>
+
+            <div class="notice-details">
+                <h4>Device Inspection Required</h4>
+
+                <p>
+                    Important information about medical device
+                    inspection and safety.
+                </p>
+
+                <small>Example notice date: 12 November 2026</small>
+            </div>
+
+            <span class="notice-type safety-label">
+                Safety
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Recall Notices -->
+<section class="content-card notices-section">
+
+    <div class="section-heading">
+        <div>
+            <h3>Recall Notices</h3>
+            <p>Important product recall information</p>
+        </div>
+
+        <span class="notice-type recall-label">
+            Recall
+        </span>
+    </div>
+
+    <div class="notice-item recall-item">
+
+        <div class="notice-symbol">⚠</div>
+
+        <div class="notice-details">
+            <h4>Medical Device Recall Information</h4>
+
+            <p>
+                Review the recall information and instructions
+                provided by the company.
+            </p>
+
+            <small>Example notice date: 10 November 2026</small>
+        </div>
+
+        <span class="notice-type recall-label">
+            Recall
+        </span>
+
+    </div>
+
+</section>
+
+<div class="back-navigation">
+    <a asp-controller="CustomerAccess"
+       asp-action="Index"
+       class="action-button secondary-action">
+        ← Back to Dashboard
+    </a>
+</div>
