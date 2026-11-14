@@ -7,8 +7,8 @@
       "RelativeMoniker": "D:0:0:{72E81DBA-C17E-CB66-1C3E-28659CEA4D4A}|Medical Device Safety Recall\\Medical Device Safety Recall.csproj|solutionrelative:medical device safety recall\\wwwroot\\css\\dashboard.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{72E81DBA-C17E-CB66-1C3E-28659CEA4D4A}|Medical Device Safety Recall\\Medical Device Safety Recall.csproj|d:\\github\\andtrrecall\\medical device safety recall\\medical device safety recall\\views\\customeraccess\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{72E81DBA-C17E-CB66-1C3E-28659CEA4D4A}|Medical Device Safety Recall\\Medical Device Safety Recall.csproj|solutionrelative:medical device safety recall\\views\\customeraccess\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{72E81DBA-C17E-CB66-1C3E-28659CEA4D4A}|Medical Device Safety Recall\\Medical Device Safety Recall.csproj|d:\\github\\andtrrecall\\medical device safety recall\\medical device safety recall\\views\\customeraccess\\myfindings.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{72E81DBA-C17E-CB66-1C3E-28659CEA4D4A}|Medical Device Safety Recall\\Medical Device Safety Recall.csproj|solutionrelative:medical device safety recall\\views\\customeraccess\\myfindings.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{72E81DBA-C17E-CB66-1C3E-28659CEA4D4A}|Medical Device Safety Recall\\Medical Device Safety Recall.csproj|d:\\github\\andtrrecall\\medical device safety recall\\medical device safety recall\\views\\shared\\_customerlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -17,6 +17,14 @@
     {
       "AbsoluteMoniker": "D:0:0:{72E81DBA-C17E-CB66-1C3E-28659CEA4D4A}|Medical Device Safety Recall\\Medical Device Safety Recall.csproj|d:\\github\\andtrrecall\\medical device safety recall\\medical device safety recall\\controllers\\customeraccesscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{72E81DBA-C17E-CB66-1C3E-28659CEA4D4A}|Medical Device Safety Recall\\Medical Device Safety Recall.csproj|solutionrelative:medical device safety recall\\controllers\\customeraccesscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{72E81DBA-C17E-CB66-1C3E-28659CEA4D4A}|Medical Device Safety Recall\\Medical Device Safety Recall.csproj|d:\\github\\andtrrecall\\medical device safety recall\\medical device safety recall\\views\\customeraccess\\notices.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{72E81DBA-C17E-CB66-1C3E-28659CEA4D4A}|Medical Device Safety Recall\\Medical Device Safety Recall.csproj|solutionrelative:medical device safety recall\\views\\customeraccess\\notices.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{72E81DBA-C17E-CB66-1C3E-28659CEA4D4A}|Medical Device Safety Recall\\Medical Device Safety Recall.csproj|d:\\github\\andtrrecall\\medical device safety recall\\medical device safety recall\\views\\customeraccess\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{72E81DBA-C17E-CB66-1C3E-28659CEA4D4A}|Medical Device Safety Recall\\Medical Device Safety Recall.csproj|solutionrelative:medical device safety recall\\views\\customeraccess\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{72E81DBA-C17E-CB66-1C3E-28659CEA4D4A}|Medical Device Safety Recall\\Medical Device Safety Recall.csproj|d:\\github\\andtrrecall\\medical device safety recall\\medical device safety recall\\wwwroot\\js\\dashboard.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
@@ -33,10 +41,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{72E81DBA-C17E-CB66-1C3E-28659CEA4D4A}|Medical Device Safety Recall\\Medical Device Safety Recall.csproj|d:\\github\\andtrrecall\\medical device safety recall\\medical device safety recall\\views\\customeraccess\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{72E81DBA-C17E-CB66-1C3E-28659CEA4D4A}|Medical Device Safety Recall\\Medical Device Safety Recall.csproj|solutionrelative:medical device safety recall\\views\\customeraccess\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{72E81DBA-C17E-CB66-1C3E-28659CEA4D4A}|Medical Device Safety Recall\\Medical Device Safety Recall.csproj|d:\\github\\andtrrecall\\medical device safety recall\\medical device safety recall\\views\\customeraccess\\notices.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{72E81DBA-C17E-CB66-1C3E-28659CEA4D4A}|Medical Device Safety Recall\\Medical Device Safety Recall.csproj|solutionrelative:medical device safety recall\\views\\customeraccess\\notices.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{72E81DBA-C17E-CB66-1C3E-28659CEA4D4A}|Medical Device Safety Recall\\Medical Device Safety Recall.csproj|d:\\github\\andtrrecall\\medical device safety recall\\medical device safety recall\\views\\sharing\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -70,11 +74,50 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 6,
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CustomerAccessController.cs",
+              "DocumentMoniker": "D:\\GitHub\\AndtrRecall\\Medical Device Safety Recall\\Medical Device Safety Recall\\Controllers\\CustomerAccessController.cs",
+              "RelativeDocumentMoniker": "Medical Device Safety Recall\\Controllers\\CustomerAccessController.cs",
+              "ToolTip": "D:\\GitHub\\AndtrRecall\\Medical Device Safety Recall\\Medical Device Safety Recall\\Controllers\\CustomerAccessController.cs",
+              "RelativeToolTip": "Medical Device Safety Recall\\Controllers\\CustomerAccessController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-13T18:47:19.664Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\GitHub\\AndtrRecall\\Medical Device Safety Recall\\Medical Device Safety Recall\\Views\\CustomerAccess\\Index.cshtml",
+              "RelativeDocumentMoniker": "Medical Device Safety Recall\\Views\\CustomerAccess\\Index.cshtml",
+              "ToolTip": "D:\\GitHub\\AndtrRecall\\Medical Device Safety Recall\\Medical Device Safety Recall\\Views\\CustomerAccess\\Index.cshtml",
+              "RelativeToolTip": "Medical Device Safety Recall\\Views\\CustomerAccess\\Index.cshtml",
+              "ViewState": "AgIAALQAAAAAAAAAAAAAAMQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-13T18:57:08.099Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Notices.cshtml",
+              "DocumentMoniker": "D:\\GitHub\\AndtrRecall\\Medical Device Safety Recall\\Medical Device Safety Recall\\Views\\CustomerAccess\\Notices.cshtml",
+              "RelativeDocumentMoniker": "Medical Device Safety Recall\\Views\\CustomerAccess\\Notices.cshtml",
+              "ToolTip": "D:\\GitHub\\AndtrRecall\\Medical Device Safety Recall\\Medical Device Safety Recall\\Views\\CustomerAccess\\Notices.cshtml",
+              "RelativeToolTip": "Medical Device Safety Recall\\Views\\CustomerAccess\\Notices.cshtml",
+              "ViewState": "AgIAAH0AAAAAAAAAAAAqwJUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-13T18:58:56.902Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -84,9 +127,22 @@
               "RelativeDocumentMoniker": "Medical Device Safety Recall\\Views\\Shared\\_CustomerLayout.cshtml",
               "ToolTip": "D:\\GitHub\\AndtrRecall\\Medical Device Safety Recall\\Medical Device Safety Recall\\Views\\Shared\\_CustomerLayout.cshtml",
               "RelativeToolTip": "Medical Device Safety Recall\\Views\\Shared\\_CustomerLayout.cshtml",
-              "ViewState": "AgIAADYAAAAAAAAAAADwv1kAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAABcAAAAAAAAAAADwvzAAAAAPAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-11-14T06:12:49.067Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MyFindings.cshtml",
+              "DocumentMoniker": "D:\\GitHub\\AndtrRecall\\Medical Device Safety Recall\\Medical Device Safety Recall\\Views\\CustomerAccess\\MyFindings.cshtml",
+              "RelativeDocumentMoniker": "Medical Device Safety Recall\\Views\\CustomerAccess\\MyFindings.cshtml",
+              "ToolTip": "D:\\GitHub\\AndtrRecall\\Medical Device Safety Recall\\Medical Device Safety Recall\\Views\\CustomerAccess\\MyFindings.cshtml",
+              "RelativeToolTip": "Medical Device Safety Recall\\Views\\CustomerAccess\\MyFindings.cshtml",
+              "ViewState": "AgIAAA4AAAAAAAAAAADwvzEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-14T18:18:18.672Z",
               "EditorCaption": ""
             },
             {
@@ -97,38 +153,14 @@
               "RelativeDocumentMoniker": "Medical Device Safety Recall\\wwwroot\\css\\dashboard.css",
               "ToolTip": "D:\\GitHub\\AndtrRecall\\Medical Device Safety Recall\\Medical Device Safety Recall\\wwwroot\\css\\dashboard.css",
               "RelativeToolTip": "Medical Device Safety Recall\\wwwroot\\css\\dashboard.css",
-              "ViewState": "AgIAABACAAAAAAAAAAAmwFICAAAYAAAAAAAAAA==",
+              "ViewState": "AgIAAKICAAAAAAAAAAAAAL8CAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
               "WhenOpened": "2026-11-14T04:42:30.279Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "Details.cshtml",
-              "DocumentMoniker": "D:\\GitHub\\AndtrRecall\\Medical Device Safety Recall\\Medical Device Safety Recall\\Views\\CustomerAccess\\Details.cshtml",
-              "RelativeDocumentMoniker": "Medical Device Safety Recall\\Views\\CustomerAccess\\Details.cshtml",
-              "ToolTip": "D:\\GitHub\\AndtrRecall\\Medical Device Safety Recall\\Medical Device Safety Recall\\Views\\CustomerAccess\\Details.cshtml",
-              "RelativeToolTip": "Medical Device Safety Recall\\Views\\CustomerAccess\\Details.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-13T18:58:23.386Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "Create.cshtml",
-              "DocumentMoniker": "D:\\GitHub\\AndtrRecall\\Medical Device Safety Recall\\Medical Device Safety Recall\\Views\\Sharing\\Create.cshtml",
-              "RelativeDocumentMoniker": "Medical Device Safety Recall\\Views\\Sharing\\Create.cshtml",
-              "ToolTip": "D:\\GitHub\\AndtrRecall\\Medical Device Safety Recall\\Medical Device Safety Recall\\Views\\Sharing\\Create.cshtml",
-              "RelativeToolTip": "Medical Device Safety Recall\\Views\\Sharing\\Create.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-13T18:53:37.076Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 11,
               "Title": "Index.cshtml",
               "DocumentMoniker": "D:\\GitHub\\AndtrRecall\\Medical Device Safety Recall\\Medical Device Safety Recall\\Views\\Sharing\\Index.cshtml",
               "RelativeDocumentMoniker": "Medical Device Safety Recall\\Views\\Sharing\\Index.cshtml",
@@ -140,33 +172,31 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "CustomerAccessController.cs",
-              "DocumentMoniker": "D:\\GitHub\\AndtrRecall\\Medical Device Safety Recall\\Medical Device Safety Recall\\Controllers\\CustomerAccessController.cs",
-              "RelativeDocumentMoniker": "Medical Device Safety Recall\\Controllers\\CustomerAccessController.cs",
-              "ToolTip": "D:\\GitHub\\AndtrRecall\\Medical Device Safety Recall\\Medical Device Safety Recall\\Controllers\\CustomerAccessController.cs",
-              "RelativeToolTip": "Medical Device Safety Recall\\Controllers\\CustomerAccessController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-13T18:47:19.664Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "D:\\GitHub\\AndtrRecall\\Medical Device Safety Recall\\Medical Device Safety Recall\\Views\\CustomerAccess\\Index.cshtml",
-              "RelativeDocumentMoniker": "Medical Device Safety Recall\\Views\\CustomerAccess\\Index.cshtml",
-              "ToolTip": "D:\\GitHub\\AndtrRecall\\Medical Device Safety Recall\\Medical Device Safety Recall\\Views\\CustomerAccess\\Index.cshtml",
-              "RelativeToolTip": "Medical Device Safety Recall\\Views\\CustomerAccess\\Index.cshtml",
-              "ViewState": "AgIAAKEAAAAAAAAAAADwv8QAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 10,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\GitHub\\AndtrRecall\\Medical Device Safety Recall\\Medical Device Safety Recall\\Views\\Sharing\\Create.cshtml",
+              "RelativeDocumentMoniker": "Medical Device Safety Recall\\Views\\Sharing\\Create.cshtml",
+              "ToolTip": "D:\\GitHub\\AndtrRecall\\Medical Device Safety Recall\\Medical Device Safety Recall\\Views\\Sharing\\Create.cshtml",
+              "RelativeToolTip": "Medical Device Safety Recall\\Views\\Sharing\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-13T18:57:08.099Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-13T18:53:37.076Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 9,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\GitHub\\AndtrRecall\\Medical Device Safety Recall\\Medical Device Safety Recall\\Views\\CustomerAccess\\Details.cshtml",
+              "RelativeDocumentMoniker": "Medical Device Safety Recall\\Views\\CustomerAccess\\Details.cshtml",
+              "ToolTip": "D:\\GitHub\\AndtrRecall\\Medical Device Safety Recall\\Medical Device Safety Recall\\Views\\CustomerAccess\\Details.cshtml",
+              "RelativeToolTip": "Medical Device Safety Recall\\Views\\CustomerAccess\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-13T18:58:23.386Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
               "Title": "dashboard.js",
               "DocumentMoniker": "D:\\GitHub\\AndtrRecall\\Medical Device Safety Recall\\Medical Device Safety Recall\\wwwroot\\js\\dashboard.js",
               "RelativeDocumentMoniker": "Medical Device Safety Recall\\wwwroot\\js\\dashboard.js",
@@ -174,12 +204,11 @@
               "RelativeToolTip": "Medical Device Safety Recall\\wwwroot\\js\\dashboard.js",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-11-14T04:43:44.636Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-14T04:43:44.636Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 7,
               "Title": "CustomerDashboardViewModel.cs",
               "DocumentMoniker": "D:\\GitHub\\AndtrRecall\\Medical Device Safety Recall\\Medical Device Safety Recall\\ViewModels\\CustomerDashboardViewModel.cs",
               "RelativeDocumentMoniker": "Medical Device Safety Recall\\ViewModels\\CustomerDashboardViewModel.cs",
@@ -191,7 +220,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 8,
               "Title": "ShareFindingViewModel.cs",
               "DocumentMoniker": "D:\\GitHub\\AndtrRecall\\Medical Device Safety Recall\\Medical Device Safety Recall\\ViewModels\\ShareFindingViewModel.cs",
               "RelativeDocumentMoniker": "Medical Device Safety Recall\\ViewModels\\ShareFindingViewModel.cs",
@@ -203,19 +232,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "Notices.cshtml",
-              "DocumentMoniker": "D:\\GitHub\\AndtrRecall\\Medical Device Safety Recall\\Medical Device Safety Recall\\Views\\CustomerAccess\\Notices.cshtml",
-              "RelativeDocumentMoniker": "Medical Device Safety Recall\\Views\\CustomerAccess\\Notices.cshtml",
-              "ToolTip": "D:\\GitHub\\AndtrRecall\\Medical Device Safety Recall\\Medical Device Safety Recall\\Views\\CustomerAccess\\Notices.cshtml",
-              "RelativeToolTip": "Medical Device Safety Recall\\Views\\CustomerAccess\\Notices.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-13T18:58:56.902Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 12,
               "Title": "SharingController.cs",
               "DocumentMoniker": "D:\\GitHub\\AndtrRecall\\Medical Device Safety Recall\\Medical Device Safety Recall\\Controllers\\SharingController.cs",
               "RelativeDocumentMoniker": "Medical Device Safety Recall\\Controllers\\SharingController.cs",
@@ -227,7 +244,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 13,
               "Title": "SharedNotice.cs",
               "DocumentMoniker": "D:\\GitHub\\AndtrRecall\\Medical Device Safety Recall\\Medical Device Safety Recall\\Models\\SharedNotice.cs",
               "RelativeDocumentMoniker": "Medical Device Safety Recall\\Models\\SharedNotice.cs",
@@ -239,7 +256,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 14,
               "Title": "SharedFinding.cs",
               "DocumentMoniker": "D:\\GitHub\\AndtrRecall\\Medical Device Safety Recall\\Medical Device Safety Recall\\Models\\SharedFinding.cs",
               "RelativeDocumentMoniker": "Medical Device Safety Recall\\Models\\SharedFinding.cs",
@@ -251,7 +268,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 15,
               "Title": "HomeController.cs",
               "DocumentMoniker": "D:\\GitHub\\AndtrRecall\\Medical Device Safety Recall\\Medical Device Safety Recall\\Controllers\\HomeController.cs",
               "RelativeDocumentMoniker": "Medical Device Safety Recall\\Controllers\\HomeController.cs",

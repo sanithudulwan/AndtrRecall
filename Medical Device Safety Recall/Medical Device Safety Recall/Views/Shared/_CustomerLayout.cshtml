@@ -25,27 +25,31 @@
                 </div>
             </div>
 
+            
             <nav class="sidebar-nav">
 
-                <a asp-controller="CustomerAccess"
-                   asp-action="Index"
-                   class="nav-link active">
+                <!-- Dashboard -->
+
+                <a asp-controller="CustomerAccess" asp-action="Index"
+                   class="nav-link @(ViewContext.RouteData.Values["Action"]?.ToString() == "Index" ? "active" : "")">
                     <span>⌂</span> Dashboard
                 </a>
-
-                <a asp-controller="CustomerAccess"
-                   asp-action="Index"
-                   class="nav-link">
+                <!-- My Findings -->
+                <a asp-controller="CustomerAccess" asp-action="MyFindings"
+                   class="nav-link @(ViewContext.RouteData.Values["Action"]?.ToString() == "MyFindings" ? "active" : "")">
                     <span>▤</span> My Findings
                 </a>
-
-                <a asp-controller="CustomerAccess"
-                   asp-action="Notices"
-                   class="nav-link">
+                <!-- Safety and Recall Notices -->
+                <a asp-controller="CustomerAccess" asp-action="Notices"
+                   class="nav-link @(ViewContext.RouteData.Values["Action"]?.ToString() == "Notices" ? "active" : "")">
                     <span>♧</span> Notices
                 </a>
 
+
+               
+
             </nav>
+
 
             <div class="sidebar-footer">
                 Medical Device Safety Portal
