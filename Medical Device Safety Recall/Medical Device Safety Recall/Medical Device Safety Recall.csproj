@@ -7,4 +7,8 @@
     <RootNamespace>Medical_Device_Safety_Recall</RootNamespace>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Folder Include="wwwroot\images\" />
+  </ItemGroup>
+
 </Project>
