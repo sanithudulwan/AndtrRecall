@@ -1,0 +1,87 @@
+﻿@model RiskReview
+@{
+    ViewData["Title"] = "Selected notices";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="page-title">Selected notices</h1>
+        <div class="text-muted">Review: @Model.Title</div>
+    </div>
+    <div>
+        <a class="btn btn-success" asp-controller="Notices" asp-action="Index"><i class="bi bi-plus-lg"></i> Add notices</a>
+        <a class="btn btn-outline-secondary" asp-controller="Reviews" asp-action="Details" asp-route-id="@Model.Id">Back to review</a>
+    </div>
+</div>
+
+@if (Model.Items.Count == 0)
+{
+    <div class="alert alert-info">No notices selected yet. Click "Add notices" to search and select.</div>
+}
+
+<!-- US05: all selected notices in one list -->
+@foreach (ReviewNotice item in Model.Items.OrderByDescending(i => i.Priority == "High").ThenByDescending(i => i.Priority == "Medium"))
+{
+    <div class="card mb-3">
+        <div class="card-header d-flex justify-content-between">
+            <a asp-controller="Notices" asp-action="Details" asp-route-id="@item.NoticeId">
+                @item.Notice.ReferenceNo - @item.Notice.Title
+            </a>
+            <span>
+                @if (item.Priority == "High")
+                {
+                    <span class="badge text-bg-danger">High priority</span>
+                }
+                else if (item.Priority == "Medium")
+                {
+
+                    <span class="badge text-bg-warning">Medium priority</span>
+                }
+                else
+                {
+
+                    <span class="badge text-bg-secondary">Low priority</span>
+                }
+            </span>
+        </div>
+        <div class="card-body">
+            <p class="small text-muted mb-2">@item.Notice.DeviceName | @item.Notice.Manufacturer | @item.Notice.Severity</p>
+            <p class="mb-3">@item.Notice.Description</p>
+
+            <!-- US05: change priority -->
+            <form asp-controller="ReviewItems" asp-action="UpdatePriority" method="post" class="d-flex gap-2 mb-3">
+                <input type="hidden" name="itemId" value="@item.Id" />
+                <select name="priority" class="form-select form-select-sm w-auto">
+                    <option value="Low" selected="@(item.Priority == "Low")">Low</option>
+                    <option value="Medium" selected="@(item.Priority == "Medium")">Medium</option>
+                    <option value="High" selected="@(item.Priority == "High")">High</option>
+                </select>
+                <button type="submit" class="btn btn-sm btn-primary">Save priority</button>
+            </form>
+
+            <!-- US06: employee comments -->
+            <h6>Comments</h6>
+            @foreach (Comment c in item.Comments.OrderBy(x => x.CreatedAt))
+            {
+                <div class="comment-box @(c.IsCustomerComment ? "customer" : "")">
+                    <div class="small text-muted">
+                        @c.Author.FullName @(c.IsCustomerComment ? "(customer)" : "(company)") - @c.CreatedAt.ToString("dd MMM yyyy HH:mm")
+                    </div>
+                    @c.Text
+                </div>
+            }
+            <form asp-controller="ReviewItems" asp-action="AddComment" method="post" class="d-flex gap-2">
+                <input type="hidden" name="itemId" value="@item.Id" />
+                <input type="text" name="text" class="form-control form-control-sm" required
+                       placeholder="Write why this notice is relevant..." />
+                <button type="submit" class="btn btn-sm btn-outline-primary">Comment</button>
+            </form>
+
+            <form asp-controller="ReviewItems" asp-action="Remove" method="post" class="mt-2"
+                  onsubmit="return confirm('Remove this notice from the review?');">
+                <input type="hidden" name="itemId" value="@item.Id" />
+                <button type="submit" class="btn btn-link btn-sm text-danger p-0">Remove from review</button>
+            </form>
+        </div>
+    </div>
+}
