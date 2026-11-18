@@ -1,0 +1,32 @@
+﻿@model List<UserListViewModel>
+@{
+    ViewData["Title"] = "Users";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="page-title">Users</h1>
+    <a class="btn btn-primary" asp-action="CreateEmployee"><i class="bi bi-person-plus"></i> Create employee</a>
+</div>
+
+<div class="card">
+    <table class="table mb-0">
+        <thead><tr><th>Name</th><th>Email</th><th>Company</th><th>Role</th><th></th></tr></thead>
+        <tbody>
+            @foreach (UserListViewModel u in Model)
+            {
+                <tr>
+                    <td>@u.FullName</td>
+                    <td>@u.Email</td>
+                    <td>@u.Company</td>
+                    <td><span class="badge text-bg-secondary">@u.Role</span></td>
+                    <td class="text-end">
+                        <form asp-action="Delete" asp-route-id="@u.Id" method="post"
+                              onsubmit="return confirm('Delete this user?');">
+                            <button class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
