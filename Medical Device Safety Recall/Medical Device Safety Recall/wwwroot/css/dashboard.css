@@ -702,3 +702,89 @@ a {
         background: #fff3cd;
         color: #856404;
     }
+
+
+/* Dark Mode */
+html[data-theme="dark"] body {
+    background: #111827;
+    color: #f9fafb;
+}
+
+html[data-theme="dark"] .main-area {
+    background: #111827;
+}
+
+html[data-theme="dark"] .topbar {
+    background: #1f2937;
+    color: #f9fafb;
+    border-bottom-color: #374151;
+}
+
+html[data-theme="dark"] .portal-title,
+html[data-theme="dark"] .profile,
+html[data-theme="dark"] .dashboard-heading h1,
+html[data-theme="dark"] .content-card h2,
+html[data-theme="dark"] .content-card h3 {
+    color: #f9fafb;
+}
+
+html[data-theme="dark"] .page-content {
+    background: #111827;
+}
+
+html[data-theme="dark"] .content-card,
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .quick-actions,
+html[data-theme="dark"] .dashboard-card {
+    background: #1f2937;
+    color: #f9fafb;
+    border-color: #374151;
+}
+
+html[data-theme="dark"] p,
+html[data-theme="dark"] td,
+html[data-theme="dark"] .dashboard-heading p {
+    color: #d1d5db;
+}
+
+html[data-theme="dark"] .findings-table th {
+    background: #374151;
+    color: #f9fafb;
+}
+
+html[data-theme="dark"] .findings-table td {
+    color: #e5e7eb;
+    border-bottom-color: #374151;
+}
+
+html[data-theme="dark"] .portal-footer {
+    background: #1f2937;
+    color: #d1d5db;
+    border-top-color: #374151;
+}
+
+html[data-theme="dark"] .theme-toggle {
+    background: #374151;
+    color: #ffffff;
+    border: 1px solid #64748b;
+}
+
+/* Theme button */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 13px;
+    border: 1px solid #dbe3ef;
+    border-radius: 8px;
+    background: #f5f8ff;
+    color: #073568;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+    .theme-toggle:hover {
+        opacity: 0.85;
+    }
+

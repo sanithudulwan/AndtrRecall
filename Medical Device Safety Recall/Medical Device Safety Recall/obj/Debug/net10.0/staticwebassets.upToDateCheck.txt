@@ -1,6 +1,5 @@
 wwwroot\css\site.css
 wwwroot\favicon.ico
-wwwroot\js\dashboard.js
 wwwroot\js\site.js
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
@@ -63,9 +62,9 @@ wwwroot\lib\jquery\dist\jquery.slim.min.js
 wwwroot\lib\jquery\dist\jquery.slim.min.map
 wwwroot\lib\jquery\LICENSE.txt
 wwwroot\css\dashboard.css
+wwwroot\js\dashboard.js
 D:\GitHub\AndtrRecall\Medical Device Safety Recall\Medical Device Safety Recall\wwwroot\css\site.css
 D:\GitHub\AndtrRecall\Medical Device Safety Recall\Medical Device Safety Recall\wwwroot\favicon.ico
-D:\GitHub\AndtrRecall\Medical Device Safety Recall\Medical Device Safety Recall\wwwroot\js\dashboard.js
 D:\GitHub\AndtrRecall\Medical Device Safety Recall\Medical Device Safety Recall\wwwroot\js\site.js
 D:\GitHub\AndtrRecall\Medical Device Safety Recall\Medical Device Safety Recall\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
 D:\GitHub\AndtrRecall\Medical Device Safety Recall\Medical Device Safety Recall\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
@@ -127,3 +126,4 @@ D:\GitHub\AndtrRecall\Medical Device Safety Recall\Medical Device Safety Recall\
 D:\GitHub\AndtrRecall\Medical Device Safety Recall\Medical Device Safety Recall\wwwroot\lib\jquery\dist\jquery.slim.min.map
 D:\GitHub\AndtrRecall\Medical Device Safety Recall\Medical Device Safety Recall\wwwroot\lib\jquery\LICENSE.txt
 D:\GitHub\AndtrRecall\Medical Device Safety Recall\Medical Device Safety Recall\wwwroot\css\dashboard.css
+D:\GitHub\AndtrRecall\Medical Device Safety Recall\Medical Device Safety Recall\wwwroot\js\dashboard.js

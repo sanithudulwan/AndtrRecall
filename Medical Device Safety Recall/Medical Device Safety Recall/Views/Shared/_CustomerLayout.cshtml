@@ -60,20 +60,29 @@
         <!-- Main Area -->
         <main class="main-area">
 
+           
             <header class="topbar">
                 <div class="topbar-left">
                     <span class="menu-icon">☰</span>
-                    <span class="portal-title">
-                        Customer Portal
-                    </span>
+                    <span class="portal-title">Customer Portal</span>
                 </div>
 
                 <div class="profile">
+                    <button type="button"
+                            id="themeToggle"
+                            class="theme-toggle"
+                            aria-label="Switch to dark mode"
+                            title="Change theme">
+                        <span id="themeIcon">🌙</span>
+                        <span id="themeText">Dark Mode</span>
+                    </button>
+
                     <span class="notification-icon">♧</span>
                     <div class="avatar">C</div>
                     <span>Customer</span>
                 </div>
             </header>
+
 
             <section class="page-content">
                 @RenderBody()
@@ -88,6 +97,9 @@
     </div>
 
     @await RenderSectionAsync("Scripts", required: false)
+
+    <script src="~/js/dashboard.js" asp-append-version="true"></script>
+
 
 </body>
 </html>
