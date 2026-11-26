@@ -1,0 +1,51 @@
+﻿@model RiskReview
+@{
+    ViewData["Title"] = "Report";
+}
+
+<!-- d-print-none hides these buttons when the page is printed -->
+<div class="d-print-none mb-3">
+    <button class="btn btn-primary" onclick="window.print()"><i class="bi bi-printer"></i> Print / Save as PDF</button>
+    <a class="btn btn-outline-secondary" asp-controller="Reviews" asp-action="Details" asp-route-id="@Model.Id">Back</a>
+</div>
+
+<div class="card">
+    <div class="card-body p-4">
+        <h1 class="h3">Risk Review Report</h1>
+        <h2 class="h5 text-muted">@Model.Title</h2>
+        <p class="small text-muted">
+            Prepared by @Model.Employee.FullName | Status: @Model.Status | Generated @DateTime.Now.ToString("dd MMM yyyy HH:mm")
+        </p>
+        <p>@Model.Description</p>
+
+        <h3 class="h6 text-uppercase text-muted">Summary</h3>
+        <ul>
+            <li>Total notices: @Model.Items.Count</li>
+            <li>High priority: @Model.Items.Count(i => i.Priority == "High")</li>
+            <li>Medium priority: @Model.Items.Count(i => i.Priority == "Medium")</li>
+            <li>Low priority: @Model.Items.Count(i => i.Priority == "Low")</li>
+        </ul>
+
+        <h3 class="h6 text-uppercase text-muted mt-4">Findings</h3>
+        @foreach (ReviewNotice item in Model.Items)
+        {
+            <hr />
+            <h4 class="h6">@item.Notice.ReferenceNo - @item.Notice.Title</h4>
+            <p class="small text-muted mb-1">@item.Notice.DeviceName | @item.Notice.Manufacturer | @item.Notice.Severity | Priority: @item.Priority</p>
+            <p class="mb-1"><strong>Issue:</strong> @item.Notice.Description</p>
+            <p class="mb-1"><strong>Action required:</strong> @item.Notice.ActionRequired</p>
+
+            @if (item.Comments.Count > 0)
+            {
+                <p class="mb-0"><strong>Comments:</strong></p>
+                <ul>
+                    @foreach (Comment c in item.Comments.OrderBy(x => x.CreatedAt))
+                    {
+                        <li>@c.Author.FullName @(c.IsCustomerComment ? "(customer)" : "(company)"): @c.Text</li>
+                    }
+                </ul>
+            }
+        }
+    </div>
+</div>
+
