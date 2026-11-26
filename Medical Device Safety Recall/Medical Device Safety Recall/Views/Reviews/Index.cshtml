@@ -1,0 +1,49 @@
+﻿@model List<RiskReview>
+@{
+    ViewData["Title"] = "My reviews";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="page-title">My risk reviews</h1>
+    <a class="btn btn-primary" asp-action="Create"><i class="bi bi-plus-lg"></i> New review</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">You have no saved reviews yet. Click "New review" to start.</div>
+}
+else
+{
+    <div class="card">
+        <table class="table table-hover mb-0 align-middle">
+            <thead><tr><th>Review</th><th>Status</th><th>Notices</th><th>Shared with</th><th>Created</th><th></th></tr></thead>
+            <tbody>
+                @foreach (RiskReview r in Model)
+                {
+                    <tr>
+                        <td><a asp-action="Details" asp-route-id="@r.Id">@r.Title</a></td>
+                        <td>
+                            @if (r.Status == "Final")
+                            {
+                                <span class="badge text-bg-success">Final</span>
+                            }
+                            else
+                            {
+
+                                <span class="badge text-bg-secondary">Draft</span>
+                            }
+                        </td>
+                        <td>@r.Items.Count</td>
+                        <td>@r.Shares.Count customer(s)</td>
+                        <td>@r.CreatedAt.ToString("dd MMM yyyy")</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@r.Id">Open</a>
+                            <a class="btn btn-sm btn-outline-secondary" asp-controller="Sharing" asp-action="Create" asp-route-reviewId="@r.Id">Share</a>
+                            <a class="btn btn-sm btn-outline-secondary" asp-controller="Reports" asp-action="Report" asp-route-id="@r.Id">Report</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

@@ -1,0 +1,25 @@
+﻿@model RiskReview
+@{
+    ViewData["Title"] = "New review";
+}
+
+<h1 class="page-title">New risk review</h1>
+<p class="page-subtitle">Give the review a title. You add notices to it after saving.</p>
+
+<div class="card" style="max-width: 700px;">
+    <div class="card-body">
+        <form asp-controller="Reviews" asp-action="Create" method="post">
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Save review</button>
+            <a class="btn btn-link" asp-action="Index">Cancel</a>
+        </form>
+    </div>
+</div>

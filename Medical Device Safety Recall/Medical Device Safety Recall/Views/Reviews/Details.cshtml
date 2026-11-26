@@ -1,0 +1,61 @@
+﻿@model RiskReview
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="d-flex justify-content-between align-items-start mb-3">
+    <div>
+        <h1 class="page-title">@Model.Title</h1>
+        <div class="text-muted">@Model.Description</div>
+        <div class="mt-2">
+            @if (Model.Status == "Final")
+            {
+                <span class="badge text-bg-success">Final</span>
+            }
+            else
+            {
+
+                <span class="badge text-bg-secondary">Draft</span>
+            }
+            <span class="small text-muted ms-2">Created @Model.CreatedAt.ToString("dd MMM yyyy") - shared with @Model.Shares.Count customer(s)</span>
+        </div>
+    </div>
+    <div class="d-flex gap-2">
+        <!-- Links to the pages made by the other team members -->
+        <a class="btn btn-success" asp-controller="ReviewItems" asp-action="Index" asp-route-reviewId="@Model.Id">Manage notices</a>
+        <a class="btn btn-outline-primary" asp-controller="Sharing" asp-action="Create" asp-route-reviewId="@Model.Id">Share</a>
+        <a class="btn btn-outline-secondary" asp-controller="Reports" asp-action="Report" asp-route-id="@Model.Id">Report</a>
+        <a class="btn btn-outline-secondary" asp-action="Edit" asp-route-id="@Model.Id">Update</a>
+        <form asp-action="Delete" asp-route-id="@Model.Id" method="post"
+              onsubmit="return confirm('Delete this review?');">
+            <button type="submit" class="btn btn-outline-danger">Delete</button>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">Saved notices (@Model.Items.Count)</div>
+    @if (Model.Items.Count == 0)
+    {
+        <div class="card-body text-muted">
+            No notices selected yet. <a asp-controller="Notices" asp-action="Index">Search notices</a> to add some.
+        </div>
+    }
+    else
+    {
+        <table class="table mb-0">
+            <thead><tr><th>Notice</th><th>Manufacturer</th><th>Priority</th><th>Comments</th></tr></thead>
+            <tbody>
+                @foreach (ReviewNotice item in Model.Items)
+                {
+                    <tr>
+                        <td>@item.Notice.ReferenceNo - @item.Notice.Title</td>
+                        <td>@item.Notice.Manufacturer</td>
+                        <td>@item.Priority</td>
+                        <td>@item.Comments.Count</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
