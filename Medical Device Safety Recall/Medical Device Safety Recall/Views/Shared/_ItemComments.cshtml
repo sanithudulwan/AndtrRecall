@@ -1,0 +1,25 @@
+﻿@model ReviewNotice
+@* A partial view = a small reusable piece of a page.
+   US13: shows the company comments (and customer comments) of one notice.
+   US14: shows the box where the customer writes a new comment. *@
+
+@if (Model.Comments.Count == 0)
+{
+    <p class="text-muted small">No comments yet.</p>
+}
+
+@foreach (Comment c in Model.Comments.OrderBy(x => x.CreatedAt))
+{
+    <div class="comment-box @(c.IsCustomerComment ? "customer" : "")">
+        <div class="small text-muted">
+            @c.Author.FullName @(c.IsCustomerComment ? "(customer)" : "(company)") - @c.CreatedAt.ToString("dd MMM yyyy HH:mm")
+        </div>
+        @c.Text
+    </div>
+}
+
+<form asp-controller="CustomerComments" asp-action="AddComment" method="post" class="d-flex gap-2 mt-2">
+    <input type="hidden" name="itemId" value="@Model.Id" />
+    <input type="text" name="text" class="form-control form-control-sm" placeholder="Write your comment..." required />
+    <button type="submit" class="btn btn-sm btn-outline-primary">Comment</button>
+</form>
