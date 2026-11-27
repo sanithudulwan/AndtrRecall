@@ -1,8 +1,255 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<!--ticker: a moving strip of sample notices -->
+<div class="ticker">
+    <div class="ticker-label">LATEST NOTICES</div>
+    <div class="ticker-track">
+        <div class="ticker-move">
+            <span><b class="c1">CLASS I</b> Infusion pump software error may cause over-infusion - Medira Systems</span>
+            <span><b class="c2">CLASS II</b> Insulin pen needle hub may detach - GlucoCare</span>
+            <span><b class="c1">CLASS I</b> Defibrillator battery depletes earlier than indicated - Cardion Medical</span>
+            <span><b class="c3">CLASS III</b> Blood glucose meter displays incorrect units - GlucoCare</span>
+            <span><b class="c1">CLASS I</b> Ventilator alarm speaker failure - Respira Health</span>
+            <span><b class="c2">CLASS II</b> Syringe plunger sticking in cold storage - Medira Systems</span>
+            <!-- the same list again, so the strip loops without a gap -->
+            <span><b class="c1">CLASS I</b> Infusion pump software error may cause over-infusion - Medira Systems</span>
+            <span><b class="c2">CLASS II</b> Insulin pen needle hub may detach - GlucoCare</span>
+            <span><b class="c1">CLASS I</b> Defibrillator battery depletes earlier than indicated - Cardion Medical</span>
+            <span><b class="c3">CLASS III</b> Blood glucose meter displays incorrect units - GlucoCare</span>
+            <span><b class="c1">CLASS I</b> Ventilator alarm speaker failure - Respira Health</span>
+            <span><b class="c2">CLASS II</b> Syringe plunger sticking in cold storage - Medira Systems</span>
+        </div>
+    </div>
 </div>
+
+<!-- top navigation  -->
+<header class="topnav">
+    <div class="wrap">
+        <a class="logo" href="#top">
+            <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+                <rect x="3" y="3" width="36" height="36" fill="#ffc800" stroke="currentColor" stroke-width="2.5" transform="rotate(45 21 21)" />
+                <rect x="19.2" y="11" width="3.6" height="13" fill="#111" />
+                <rect x="19.2" y="27" width="3.6" height="3.6" fill="#111" />
+            </svg>
+            <span class="word">Medical Device<br />Safety Recall<small>ANDTR RISK PLATFORM</small></span>
+        </a>
+
+        <nav class="navlinks">
+            <a href="#severity">Severity classes</a>
+            <a href="#workflow">How it works</a>
+            <a href="#roles">Who does what</a>
+        </nav>
+
+        <div class="navright">
+            <button type="button" class="btn-h icon theme-toggle" title="Switch light / dark mode"><i class="bi bi-moon-stars"></i></button>
+            <a class="btn-h small" asp-controller="Account" asp-action="Login">Log in</a>
+            <a class="btn-h small fill" asp-controller="Account" asp-action="Register">Register</a>
+        </div>
+    </div>
+</header>
+
+<!-- hero -->
+<section class="hero" id="top">
+    <div class="wrap">
+        <div>
+            <div class="eyebrow">NOTICE &nbsp;/&nbsp; REVIEW &nbsp;/&nbsp; SHARE</div>
+            <h1>Recall data, <mark>ready for action.</mark></h1>
+            <p class="lead">
+                Search medical device safety and recall notices, build risk reviews with your team
+                and share the findings with the customers who need them.
+            </p>
+            <div class="cta-row">
+                <a class="btn-h fill" asp-controller="Account" asp-action="Login"><i class="bi bi-box-arrow-in-right"></i> Log in</a>
+                <a class="btn-h" asp-controller="Account" asp-action="Register">Register as customer</a>
+            </div>
+
+            <div class="specs">
+                <div><b>03</b><span>User roles</span></div>
+                <div><b>03</b><span>Severity classes</span></div>
+                <div><b>15</b><span>User stories</span></div>
+            </div>
+        </div>
+
+        <!-- Drawing: an infusion pump under inspection, with a recall tag (SVG) -->
+        <div class="art">
+            <svg viewBox="0 0 520 440" role="img" aria-label="Infusion pump with a Class I recall tag">
+                <defs>
+                    <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+                        <path d="M26 0H0V26" fill="none" stroke="#1d2b40" stroke-width="1" />
+                    </pattern>
+                </defs>
+                <rect width="520" height="440" fill="#0b1626" />
+                <rect width="520" height="440" fill="url(#grid)" />
+
+                <!-- corner marks -->
+                <path d="M14 34V14H34M486 14H506V34M506 406V426H486M34 426H14V406" fill="none" stroke="#ffc800" stroke-width="3" />
+
+                <!-- pole and IV tube -->
+                <rect x="392" y="60" width="8" height="330" fill="#2b3b52" />
+                <path d="M300 150 C 350 150, 360 110, 396 110" fill="none" stroke="#7fd1e8" stroke-width="5" stroke-linecap="round" />
+                <rect x="372" y="64" width="48" height="30" rx="6" fill="#16314f" stroke="#7fd1e8" stroke-width="2" />
+                <circle cx="396" cy="79" r="5" fill="#7fd1e8" />
+
+                <!-- pump body -->
+                <rect x="70" y="86" width="240" height="290" rx="16" fill="#e8edf2" />
+                <rect x="70" y="86" width="240" height="40" rx="16" fill="#cfd8e1" />
+                <text x="90" y="112" font-family="monospace" font-size="13" font-weight="bold" fill="#33425a">VITAFLOW 300</text>
+                <circle cx="284" cy="106" r="7" fill="#d7263d" />
+                <circle cx="284" cy="106" r="13" fill="#d7263d" opacity="0.25" />
+
+                <!-- screen with heartbeat line -->
+                <rect x="92" y="140" width="196" height="112" rx="8" fill="#08121f" />
+                <polyline points="104,214 134,214 146,176 160,230 174,190 186,214 276,214" fill="none" stroke="#3be68d" stroke-width="3" stroke-linejoin="round" />
+                <text x="104" y="164" font-family="monospace" font-size="12" fill="#3be68d">FLOW 125 ml/h</text>
+                <text x="104" y="242" font-family="monospace" font-size="10" fill="#ffc800">! ALARM CLEARED</text>
+
+                <!-- keys -->
+                <rect x="96" y="276" width="56" height="26" rx="6" fill="#aeb9c6" />
+                <rect x="162" y="276" width="56" height="26" rx="6" fill="#aeb9c6" />
+                <rect x="228" y="276" width="56" height="26" rx="6" fill="#f25c05" />
+                <rect x="96" y="316" width="188" height="36" rx="6" fill="#33425a" />
+                <text x="190" y="339" text-anchor="middle" font-family="monospace" font-size="12" fill="#e8edf2">START / STOP</text>
+
+                <!-- warning tag -->
+                <line x1="300" y1="190" x2="372" y2="262" stroke="#ffc800" stroke-width="2" stroke-dasharray="6 5" />
+                <g transform="translate(330 240)">
+                    <rect width="170" height="130" fill="#f8f6f0" stroke="#ffc800" stroke-width="3" />
+                    <rect width="170" height="30" fill="#d7263d" />
+                    <text x="12" y="21" font-family="monospace" font-size="13" font-weight="bold" fill="#fff">CLASS I - RECALL</text>
+                    <polygon points="22,92 42,56 62,92" fill="#ffc800" stroke="#111" stroke-width="2" />
+                    <rect x="40" y="68" width="4" height="12" fill="#111" /><rect x="40" y="84" width="4" height="4" fill="#111" />
+                    <rect x="78" y="56" width="76" height="6" fill="#33425a" />
+                    <rect x="78" y="70" width="60" height="6" fill="#9aa7b6" />
+                    <rect x="78" y="84" width="68" height="6" fill="#9aa7b6" />
+                    <text x="12" y="116" font-family="monospace" font-size="10" fill="#5a6676">REF FSN-2024-001</text>
+                </g>
+
+                <!-- measurement lines -->
+                <path d="M70 396H310M70 390V402M310 390V402" fill="none" stroke="#7fd1e8" stroke-width="1.5" />
+                <text x="190" y="416" text-anchor="middle" font-family="monospace" font-size="11" fill="#7fd1e8">INSPECT: SOFTWARE v4.1 - UPDATE TO v4.2</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- severity classes -->
+<section class="section" id="severity">
+    <div class="wrap">
+        <div class="section-head">
+            <div>
+                <div class="eyebrow">01 &nbsp;/&nbsp; SEVERITY</div>
+                <h2>Know the risk at a glance</h2>
+            </div>
+            <p>Every notice carries a class. Employees search and filter by it, and charts on the dashboard show how many notices fall in each class.</p>
+        </div>
+
+        <div class="sev">
+            <div class="sev-row sev-1">
+                <div class="sev-tag">Class I<small>SERIOUS RISK</small></div>
+                <div class="sev-text"><p><strong>Could cause serious harm or death.</strong><span>Act immediately: stop use, update or return the device.</span></p></div>
+                <div class="sev-eg">e.g. defibrillator battery, infusion pump over-infusion</div>
+            </div>
+            <div class="sev-row sev-2">
+                <div class="sev-tag">Class II<small>MODERATE RISK</small></div>
+                <div class="sev-text"><p><strong>May cause temporary or reversible harm.</strong><span>Review the affected lots and follow the corrective action.</span></p></div>
+                <div class="sev-eg">e.g. needle hub detaching, plunger sticking</div>
+            </div>
+            <div class="sev-row sev-3">
+                <div class="sev-tag">Class III<small>LOW RISK</small></div>
+                <div class="sev-text"><p><strong>Unlikely to cause harm.</strong><span>Inform users and update instructions or labelling.</span></p></div>
+                <div class="sev-eg">e.g. unclear on-screen units, leaflet updates</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- workflow -->
+<section class="section alt" id="workflow">
+    <div class="wrap">
+        <div class="section-head">
+            <div>
+                <div class="eyebrow">02 &nbsp;/&nbsp; WORKFLOW</div>
+                <h2>From notice to customer feedback</h2>
+            </div>
+            <p>One shared workspace: the company's findings and the customer's comments stay together.</p>
+        </div>
+
+        <div class="flow">
+            <div class="flow-step">
+                <div class="no">01</div>
+                <h3>Search</h3>
+                <p>Find the notices that matter by keyword, manufacturer or severity.</p>
+                <span class="role-tag">Employee</span>
+            </div>
+            <div class="flow-step">
+                <div class="no">02</div>
+                <h3>Review</h3>
+                <p>Select notices, set a priority and write why each one is relevant.</p>
+                <span class="role-tag">Employee</span>
+            </div>
+            <div class="flow-step">
+                <div class="no">03</div>
+                <h3>Share</h3>
+                <p>Share a saved review with one customer. Only that customer can open it.</p>
+                <span class="role-tag">Employee</span>
+            </div>
+            <div class="flow-step">
+                <div class="no">04</div>
+                <h3>Respond</h3>
+                <p>The customer reads the findings and replies with their own comments.</p>
+                <span class="role-tag cust">Customer</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- who does what -->
+<section class="section" id="roles">
+    <div class="wrap">
+        <div class="section-head">
+            <div>
+                <div class="eyebrow">03 &nbsp;/&nbsp; ACCESS</div>
+                <h2>Who can do what</h2>
+            </div>
+            <p>Customers register themselves. Employee accounts are created by the administrator.</p>
+        </div>
+
+        <div class="sheet-wrap">
+            <table class="sheet">
+                <thead>
+                    <tr><th>Capability</th><th>Customer</th><th>Employee</th><th>Admin</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Search safety and recall notices</td><td><span class="no">-</span></td><td><span class="yes"></span></td><td><span class="no">-</span></td></tr>
+                    <tr><td>Build, prioritise and comment on risk reviews</td><td><span class="no">-</span></td><td><span class="yes"></span></td><td><span class="no">-</span></td></tr>
+                    <tr><td>Share findings with a customer</td><td><span class="no">-</span></td><td><span class="yes"></span></td><td><span class="no">-</span></td></tr>
+                    <tr><td>Open findings shared with them</td><td><span class="yes"></span></td><td><span class="no">-</span></td><td><span class="no">-</span></td></tr>
+                    <tr><td>Comment on shared findings</td><td><span class="yes"></span></td><td><span class="no">-</span></td><td><span class="no">-</span></td></tr>
+                    <tr><td>Add and update notice records</td><td><span class="no">-</span></td><td><span class="yes"></span></td><td><span class="yes"></span></td></tr>
+                    <tr><td>Create employee accounts and manage users</td><td><span class="no">-</span></td><td><span class="no">-</span></td><td><span class="yes"></span></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- call to action -->
+<section class="band">
+    <div class="wrap">
+        <h2>Ready to review the latest notices?</h2>
+        <div class="cta-row" style="margin: 0;">
+            <a class="btn-h fill" asp-controller="Account" asp-action="Login">Log in</a>
+            <a class="btn-h" asp-controller="Account" asp-action="Register">Register</a>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="wrap">
+        <span>&copy; @DateTime.Now.Year Medical Device Safety Recall</span>
+        <span class="mono">ASP.NET Core MVC &middot; Entity Framework &middot; SQL Server</span>
+    </div>
+</footer>

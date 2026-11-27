@@ -1,0 +1,194 @@
+﻿@model DashboardViewModel
+@{
+    ViewData["Title"] = Model.Role == "Admin" ? "Admin Dashboard" : "Employee Dashboard";
+}
+
+<div class="dashboard-heading">
+    <div>
+        <h1>@(Model.Role == "Admin" ? "System overview" : "My risk review dashboard")</h1>
+        <p>@(Model.Role == "Admin" ? "Users, notices and reviews across the platform." : "Your reviews, priorities and the latest customer feedback.")</p>
+    </div>
+
+    <div class="d-flex gap-2">
+        @if (Model.Role == "Employee")
+        {
+            <a class="btn btn-primary" asp-controller="Notices" asp-action="Index"><i class="bi bi-search"></i> Search notices</a>
+            <a class="btn btn-outline-primary" asp-controller="Reviews" asp-action="Create"><i class="bi bi-plus-lg"></i> New review</a>
+        }
+        else
+        {
+            <a class="btn btn-primary" asp-controller="Users" asp-action="CreateEmployee"><i class="bi bi-person-plus"></i> Create employee</a>
+            <a class="btn btn-outline-primary" asp-controller="NoticeRecords" asp-action="Index"><i class="bi bi-database"></i> Notice records</a>
+        }
+    </div>
+</div>
+
+@* ================= ADMIN ================= *@
+@if (Model.Role == "Admin")
+{
+    <!-- Statistics -->
+    <div class="stats-grid cols-5">
+        <div class="stat-card blue-card"><div class="stat-icon"><i class="bi bi-person-badge"></i></div><div><h2>@Model.EmployeeCount</h2><p>Employees</p></div></div>
+        <div class="stat-card green-card"><div class="stat-icon"><i class="bi bi-people"></i></div><div><h2>@Model.CustomerCount</h2><p>Customers</p></div></div>
+        <div class="stat-card amber-card"><div class="stat-icon"><i class="bi bi-database"></i></div><div><h2>@Model.NoticeCount</h2><p>Notices</p></div></div>
+        <div class="stat-card blue-card"><div class="stat-icon"><i class="bi bi-folder2-open"></i></div><div><h2>@Model.ReviewCount</h2><p>Risk reviews</p></div></div>
+        <div class="stat-card red-card"><div class="stat-icon"><i class="bi bi-chat-left-text"></i></div><div><h2>@Model.CommentCount</h2><p>Comments</p></div></div>
+    </div>
+
+    <!-- Charts -->
+    <div class="chart-grid">
+        <section class="content-card">
+            <h3>Users by role</h3><p>Admins, employees and customers</p>
+            <div class="chart-box"><canvas id="roleChart"></canvas></div>
+        </section>
+        <section class="content-card">
+            <h3>Notices by severity</h3><p>Class I is the most serious</p>
+            <div class="chart-box"><canvas id="severityChart"></canvas></div>
+        </section>
+        <section class="content-card">
+            <h3>Top manufacturers</h3><p>Most notices in the dataset</p>
+            <div class="chart-box"><canvas id="manufacturerChart"></canvas></div>
+        </section>
+    </div>
+
+    <div class="dashboard-grid">
+        <section class="content-card">
+            <h3>Notices published per month</h3><p>From the notice dataset</p>
+            <div class="chart-box"><canvas id="monthlyChart"></canvas></div>
+        </section>
+        <section class="content-card">
+            <div class="section-heading">
+                <div><h3>Users</h3><p>First five accounts</p></div>
+                <a asp-controller="Users" asp-action="Index" class="text-link">Manage</a>
+            </div>
+            @foreach (ApplicationUser u in Model.FirstUsers)
+            {
+                <div class="feed-item">
+                    <div class="avatar">@u.FullName.Substring(0, 1)</div>
+                    <div class="text">
+                        <strong>@u.FullName</strong>
+                        <div class="meta">@u.Email</div>
+                    </div>
+                </div>
+            }
+        </section>
+    </div>
+}
+
+@* ================= EMPLOYEE ================= *@
+@if (Model.Role == "Employee")
+{
+    <!-- Statistics -->
+    <div class="stats-grid cols-4">
+        <div class="stat-card blue-card"><div class="stat-icon"><i class="bi bi-folder2-open"></i></div><div><h2>@Model.ReviewCount</h2><p>My reviews</p></div></div>
+        <div class="stat-card amber-card"><div class="stat-icon"><i class="bi bi-file-earmark-medical"></i></div><div><h2>@Model.SelectedCount</h2><p>Selected notices</p></div></div>
+        <div class="stat-card green-card"><div class="stat-icon"><i class="bi bi-share"></i></div><div><h2>@Model.SharedCount</h2><p>Shared reviews</p></div></div>
+        <div class="stat-card red-card"><div class="stat-icon"><i class="bi bi-database"></i></div><div><h2>@Model.NoticeCount</h2><p>Notices available</p></div></div>
+    </div>
+
+    <!-- Charts -->
+    <div class="chart-grid">
+        <section class="content-card">
+            <h3>My notices by priority</h3><p>Notices selected in my reviews</p>
+            <div class="chart-box"><canvas id="priorityChart"></canvas></div>
+        </section>
+        <section class="content-card">
+            <h3>Notices by severity</h3><p>All notices in the dataset</p>
+            <div class="chart-box"><canvas id="severityChart"></canvas></div>
+        </section>
+        <section class="content-card">
+            <h3>Notices per month</h3><p>By publish date</p>
+            <div class="chart-box"><canvas id="monthlyChart"></canvas></div>
+        </section>
+    </div>
+
+    <div class="dashboard-grid">
+        <section class="content-card">
+            <div class="section-heading">
+                <div><h3>Recent reviews</h3><p>My latest risk reviews</p></div>
+                <a asp-controller="Reviews" asp-action="Index" class="text-link">View All</a>
+            </div>
+
+            @if (Model.RecentReviews.Count == 0)
+            {
+                <div class="feed-empty">You have no reviews yet. Search notices and start a review.</div>
+            }
+            else
+            {
+                <div class="table-wrapper">
+                    <table class="findings-table">
+                        <thead><tr><th>Review</th><th>Status</th><th>Notices</th><th>Created</th></tr></thead>
+                        <tbody>
+                            @foreach (RiskReview r in Model.RecentReviews)
+                            {
+                                <tr>
+                                    <td><a asp-controller="Reviews" asp-action="Details" asp-route-id="@r.Id"><strong>@r.Title</strong></a></td>
+                                    <td>
+                                        @if (r.Status == "Final")
+                                        {
+                                            <span class="status-badge">Final</span>
+                                        }
+                                        else
+                                        {
+
+                                            <span class="status-badge medium">Draft</span>
+                                        }
+                                    </td>
+                                    <td>@r.Items.Count</td>
+                                    <td>@r.CreatedAt.ToString("dd MMM yyyy")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </section>
+
+        <section class="content-card">
+            <h3>Latest customer feedback</h3><p>Comments written by customers</p>
+            <div class="mt-3">
+                @if (Model.LatestComments.Count == 0)
+                {
+                    <div class="feed-empty">No customer comments yet.</div>
+                }
+                @foreach (Comment c in Model.LatestComments)
+                {
+                    <div class="feed-item">
+                        <div class="avatar">@c.Author.FullName.Substring(0, 1)</div>
+                        <div class="text">
+                            <strong>@c.Author.FullName</strong>
+                            <div>@(c.Text.Length > 70 ? c.Text.Substring(0, 70) + "..." : c.Text)</div>
+                            <div class="meta">on @c.ReviewNotice.Notice.ReferenceNo - @c.CreatedAt.ToString("dd MMM HH:mm")</div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </section>
+    </div>
+}
+
+@section Scripts {
+    <!-- Chart.js draws the charts. wwwroot/js/dashboard.js has our createChart() helper. -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="~/js/dashboard.js" asp-append-version="true"></script>
+    <script>
+        // The server sends the numbers as JSON; each line below draws one chart.
+        @if (Model.Role == "Admin")
+        {
+                <text>
+                    createChart('roleChart', 'doughnut', @Json.Serialize(Model.RoleChart.Labels), @Json.Serialize(Model.RoleChart.Values), 'Users');
+                    createChart('severityChart', 'doughnut', @Json.Serialize(Model.SeverityChart.Labels), @Json.Serialize(Model.SeverityChart.Values), 'Notices');
+                    createChart('manufacturerChart', 'bar', @Json.Serialize(Model.ManufacturerChart.Labels), @Json.Serialize(Model.ManufacturerChart.Values), 'Notices');
+                    createChart('monthlyChart', 'line', @Json.Serialize(Model.MonthlyChart.Labels), @Json.Serialize(Model.MonthlyChart.Values), 'Notices');
+                </text>
+        }
+        @if (Model.Role == "Employee")
+        {
+                <text>
+                    createChart('priorityChart', 'doughnut', @Json.Serialize(Model.PriorityChart.Labels), @Json.Serialize(Model.PriorityChart.Values), 'Notices');
+                    createChart('severityChart', 'bar', @Json.Serialize(Model.SeverityChart.Labels), @Json.Serialize(Model.SeverityChart.Values), 'Notices');
+                    createChart('monthlyChart', 'line', @Json.Serialize(Model.MonthlyChart.Labels), @Json.Serialize(Model.MonthlyChart.Values), 'Notices');
+                </text>
+        }
+    </script>
+}
