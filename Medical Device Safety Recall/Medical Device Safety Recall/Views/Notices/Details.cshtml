@@ -1,0 +1,52 @@
+﻿@model Notice
+@{
+    ViewData["Title"] = Model.Title;
+    List<RiskReview> myReviews = (List<RiskReview>)ViewBag.MyReviews;
+}
+
+<a asp-action="Index">&larr; Back to search</a>
+
+<div class="row g-3 mt-1">
+    <div class="col-lg-8">
+        <div class="card"><div class="card-body">
+            <h1 class="h4">@Model.Title</h1>
+            <p class="text-muted">Reference: @Model.ReferenceNo</p>
+            <dl class="row mb-0">
+                <dt class="col-sm-3">Device</dt><dd class="col-sm-9">@Model.DeviceName</dd>
+                <dt class="col-sm-3">Manufacturer</dt><dd class="col-sm-9">@Model.Manufacturer</dd>
+                <dt class="col-sm-3">Notice type</dt><dd class="col-sm-9">@Model.NoticeType</dd>
+                <dt class="col-sm-3">Severity</dt><dd class="col-sm-9">@Model.Severity</dd>
+                <dt class="col-sm-3">Country</dt><dd class="col-sm-9">@Model.Country</dd>
+                <dt class="col-sm-3">Published</dt><dd class="col-sm-9">@Model.DatePublished?.ToString("dd MMM yyyy")</dd>
+                <dt class="col-sm-3">Description</dt><dd class="col-sm-9">@Model.Description</dd>
+                <dt class="col-sm-3">Action required</dt><dd class="col-sm-9">@Model.ActionRequired</dd>
+            </dl>
+        </div></div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">Add to a review</div>
+            <div class="card-body">
+                @if (myReviews.Count == 0)
+                {
+                    <p>You have no reviews yet.</p>
+                    <a class="btn btn-primary" asp-controller="Reviews" asp-action="Create">Create a review</a>
+                }
+                else
+                {
+                    <form asp-controller="ReviewItems" asp-action="AddNotices" method="post">
+                        <input type="hidden" name="noticeIds" value="@Model.Id" />
+                        <select name="reviewId" class="form-select mb-2">
+                            @foreach (RiskReview r in myReviews)
+                            {
+                                <option value="@r.Id">@r.Title</option>
+                            }
+                        </select>
+                        <button type="submit" class="btn btn-success w-100">Add to review</button>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</div>
