@@ -1,0 +1,39 @@
+﻿@model List<Notice>
+@{
+    ViewData["Title"] = "Notice records";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="page-title">Notice records</h1>
+    <a class="btn btn-primary" asp-action="Create"><i class="bi bi-plus-lg"></i> Add notice</a>
+</div>
+
+<form method="get" class="d-flex gap-2 mb-3">
+    <input type="text" name="search" value="@ViewBag.Search" class="form-control" placeholder="Search title, reference or manufacturer" />
+    <button type="submit" class="btn btn-primary">Search</button>
+</form>
+
+<div class="card">
+    <table class="table table-hover mb-0 align-middle">
+        <thead><tr><th>Ref</th><th>Title</th><th>Manufacturer</th><th>Severity</th><th>Published</th><th></th></tr></thead>
+        <tbody>
+            @foreach (Notice n in Model)
+            {
+                <tr>
+                    <td>@n.ReferenceNo</td>
+                    <td>@n.Title</td>
+                    <td>@n.Manufacturer</td>
+                    <td>@n.Severity</td>
+                    <td>@n.DatePublished?.ToString("dd MMM yyyy")</td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@n.Id">Update</a>
+                        <form asp-action="Delete" asp-route-id="@n.Id" method="post" class="d-inline"
+                              onsubmit="return confirm('Delete this notice?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

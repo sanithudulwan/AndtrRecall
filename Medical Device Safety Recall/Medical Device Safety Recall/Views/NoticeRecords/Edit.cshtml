@@ -1,0 +1,39 @@
+﻿@model Notice
+@{
+    // The same form is used for Add (Id = 0) and Update
+    ViewData["Title"] = Model.Id == 0 ? "Add notice record" : "Update notice record";
+}
+
+<h1 class="page-title">@ViewData["Title"]</h1>
+
+<div class="card mt-3" style="max-width: 900px;">
+    <div class="card-body">
+        <form asp-controller="NoticeRecords" asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label asp-for="ReferenceNo" class="form-label"></label>
+                    <input asp-for="ReferenceNo" class="form-control" />
+                    <span asp-validation-for="ReferenceNo" class="text-danger"></span>
+                </div>
+                <div class="col-md-8">
+                    <label asp-for="Title" class="form-label"></label>
+                    <input asp-for="Title" class="form-control" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+                <div class="col-md-6"><label asp-for="DeviceName" class="form-label"></label><input asp-for="DeviceName" class="form-control" /></div>
+                <div class="col-md-6"><label asp-for="Manufacturer" class="form-label"></label><input asp-for="Manufacturer" class="form-control" /></div>
+                <div class="col-md-3"><label asp-for="NoticeType" class="form-label"></label><input asp-for="NoticeType" class="form-control" /></div>
+                <div class="col-md-3"><label asp-for="Severity" class="form-label"></label><input asp-for="Severity" class="form-control" placeholder="Class I / II / III" /></div>
+                <div class="col-md-3"><label asp-for="Country" class="form-label"></label><input asp-for="Country" class="form-control" /></div>
+                <div class="col-md-3"><label asp-for="DatePublished" class="form-label"></label><input asp-for="DatePublished" type="date" class="form-control" /></div>
+                <div class="col-12"><label asp-for="Description" class="form-label"></label><textarea asp-for="Description" class="form-control" rows="4"></textarea></div>
+                <div class="col-12"><label asp-for="ActionRequired" class="form-label"></label><textarea asp-for="ActionRequired" class="form-control" rows="2"></textarea></div>
+            </div>
+            <div class="mt-3">
+                <button type="submit" class="btn btn-primary">Save</button>
+                <a class="btn btn-link" asp-action="Index">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
