@@ -1,0 +1,26 @@
+## Visual Studio and .NET files that must NOT be pushed to GitHub
+
+# Visual Studio folders and user files
+.vs/
+*.user
+*.suo
+*.userprefs
+
+# Build output
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+publish/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# NuGet
+*.nupkg
+packages/
+
+# Operating system files
+Thumbs.db
+.DS_Store
