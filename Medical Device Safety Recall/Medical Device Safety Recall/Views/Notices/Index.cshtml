@@ -1,0 +1,117 @@
+﻿@model List<Notice>
+@{
+    ViewData["Title"] = "Search notices";
+    List<RiskReview> myReviews = (List<RiskReview>)ViewBag.MyReviews;
+    List<string> manufacturers = (List<string>)ViewBag.Manufacturers;
+    List<string> severities = (List<string>)ViewBag.Severities;
+
+    // Remember what the user chose so the dropdowns keep their selection
+    string selectedManufacturer = ViewBag.Manufacturer;
+    string selectedSeverity = ViewBag.Severity;
+    string keyword = ViewBag.Keyword;
+}
+
+<h1 class="page-title">Search safety and recall notices</h1>
+<p class="page-subtitle">Find notices that may be relevant to a risk review.</p>
+
+<!-- Search form: GET means the words go into the URL -->
+<form method="get" class="card card-body mb-3">
+    <div class="row g-2">
+        <div class="col-md-5">
+            <input type="text" name="keyword" value="@keyword" class="form-control"
+                   placeholder="Keyword: device, manufacturer, problem, reference..." />
+        </div>
+        <div class="col-md-3">
+            <select name="manufacturer" class="form-select">
+                <option value="">All manufacturers</option>
+                @foreach (string m in manufacturers)
+                {
+                    <option value="@m" selected="@(m == selectedManufacturer)">@m</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select name="severity" class="form-select">
+                <option value="">All severities</option>
+                @foreach (string s in severities)
+                {
+                    <option value="@s" selected="@(s == selectedSeverity)">@s</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Search</button>
+        </div>
+    </div>
+</form>
+
+<p class="text-muted">@Model.Count notice(s) found</p>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">No notices match your search.</div>
+}
+else
+{
+    <!-- US04: the ticked notices are sent to ReviewItemsController.AddNotices -->
+    <form asp-controller="ReviewItems" asp-action="AddNotices" method="post">
+        <div class="card card-body mb-3">
+            @if (myReviews.Count == 0)
+            {
+                <span>You need a review first. <a asp-controller="Reviews" asp-action="Create">Create a review</a></span>
+            }
+            else
+            {
+                <div class="d-flex align-items-center gap-2">
+                    <span>Add ticked notices to:</span>
+                    <select name="reviewId" class="form-select w-auto">
+                        @foreach (RiskReview r in myReviews)
+                        {
+                            <option value="@r.Id">@r.Title</option>
+                        }
+                    </select>
+                    <button type="submit" class="btn btn-success">Add selected</button>
+                </div>
+            }
+        </div>
+
+        <div class="card">
+            <table class="table table-hover mb-0 align-middle">
+                <thead>
+                    <tr><th></th><th>Ref</th><th>Title</th><th>Manufacturer</th><th>Severity</th><th>Published</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (Notice n in Model)
+                    {
+                        <tr>
+                            <td><input type="checkbox" name="noticeIds" value="@n.Id" /></td>
+                            <td>@n.ReferenceNo</td>
+                            <td>
+                                <a asp-action="Details" asp-route-id="@n.Id">@n.Title</a>
+                                <div class="small text-muted">@n.DeviceName</div>
+                            </td>
+                            <td>@n.Manufacturer</td>
+                            <td>
+                                @if (n.Severity == "Class I")
+                                {
+                                    <span class="badge text-bg-danger">@n.Severity</span>
+                                }
+                                else if (n.Severity == "Class II")
+                                {
+
+                                    <span class="badge text-bg-warning">@n.Severity</span>
+                                }
+                                else
+                                {
+
+                                    <span class="badge text-bg-secondary">@n.Severity</span>
+                                }
+                            </td>
+                            <td>@n.DatePublished?.ToString("dd MMM yyyy")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </form>
+}
