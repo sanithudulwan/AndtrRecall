@@ -1,4 +1,4 @@
-﻿using Medical_Device_Safety_Recall.Models;
+using Medical_Device_Safety_Recall.Models;
 using Medical_Device_Safety_Recall.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;

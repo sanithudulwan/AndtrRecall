@@ -1,0 +1,51 @@
+@model List<ReviewShare>
+@{
+    ViewData["Title"] = "Sharing";
+    ViewData["NoBootstrap"] = true;
+}
+
+<div class="dashboard-heading">
+    <div>
+        <h1>Shared findings</h1>
+        <p>The reviews you shared with customers. A customer can only open what is shared with their own account.</p>
+    </div>
+
+    <a class="view-button" asp-controller="FindingSharing" asp-action="Create">⇄ Share a review</a>
+</div>
+
+<div class="content-card">
+    @if (Model.Count == 0)
+    {
+        <div class="feed-empty">You have not shared any review yet. Click "Share a review" to start.</div>
+    }
+    else
+    {
+        <div class="table-wrapper">
+            <table class="findings-table">
+                <thead>
+                    <tr><th>Review</th><th>Shared with</th><th>Notices</th><th>Shared date</th><th>Action</th></tr>
+                </thead>
+                <tbody>
+                @foreach (ReviewShare s in Model)
+                {
+                    <tr>
+                        <td><a asp-controller="Reviews" asp-action="Details" asp-route-id="@s.RiskReviewId"><strong>@s.RiskReview.Title</strong></a></td>
+                        <td>
+                            <strong>@s.Customer.FullName</strong>
+                            <small>@s.Customer.Email - @s.Customer.Company</small>
+                        </td>
+                        <td>@s.RiskReview.Items.Count</td>
+                        <td>@s.SharedAt.ToString("dd MMM yyyy")</td>
+                        <td>
+                            <form asp-controller="FindingSharing" asp-action="Unshare" asp-route-id="@s.Id" method="post" class="inline-form"
+                                  onsubmit="return confirm('Remove access for this customer?');">
+                                <button type="submit" class="logout-button">Remove access</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

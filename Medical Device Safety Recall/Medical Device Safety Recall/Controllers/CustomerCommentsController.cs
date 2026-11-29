@@ -1,4 +1,4 @@
-﻿using Medical_Device_Safety_Recall.Data;
+using Medical_Device_Safety_Recall.Data;
 using Medical_Device_Safety_Recall.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -32,7 +32,7 @@ namespace Medical_Device_Safety_Recall.Controllers
 
             // The customer may only comment on a finding that is shared with them
             string userId = _userManager.GetUserId(User);
-            bool isShared = await _context.SharedFindings
+            bool isShared = await _context.Shares
                 .AnyAsync(s => s.RiskReviewId == item.RiskReviewId && s.CustomerId == userId);
             if (!isShared)
             {
@@ -51,7 +51,7 @@ namespace Medical_Device_Safety_Recall.Controllers
                 TempData["Success"] = "Your comment was added.";
             }
 
-            return RedirectToAction("Details", "CustomerAccess", new { id = item.RiskReviewId });
+            return RedirectToAction("Details", "CustomerPortal", new { id = item.RiskReviewId });
         }
     }
 }

@@ -1,44 +1,45 @@
 @{
-    // Which controller is open (used to highlight the active menu item)
+    // Used for every logged-in page. The markup and CSS classes are the same as Nimesh's _CustomerLayout,
+    // but the menu changes with the role and there is a Log out button.
     string ctrl = ViewContext.RouteData.Values["controller"].ToString();
     string email = User.Identity.Name ?? "";
     string initial = email.Length > 0 ? email.Substring(0, 1).ToUpper() : "?";
     string roleName = User.IsInRole("Admin") ? "Administrator" : User.IsInRole("Employee") ? "Employee" : "Customer";
     string portalTitle = User.IsInRole("Admin") ? "Admin Portal" : User.IsInRole("Employee") ? "Employee Portal" : "Customer Portal";
+
+    // Pages built only with Nimesh's classes set ViewData["NoBootstrap"]; all other pages also load Bootstrap
+    bool useBootstrap = ViewData["NoBootstrap"] == null;
 }
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-bs-theme="light">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>@ViewData["Title"] - Medical Device Safety Recall</title>
 
-    <!-- Choose light or dark BEFORE the page is drawn (saved choice, otherwise the computer setting) -->
+    <!-- Apply the saved light / dark choice BEFORE the page is drawn (same key as Nimesh's dashboard.js) -->
     <script>
         (function () {
-            var saved = localStorage.getItem('theme');
-            var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-            var theme = saved ? saved : (dark ? 'dark' : 'light');
-            document.documentElement.setAttribute('data-theme', theme);
-            document.documentElement.setAttribute('data-bs-theme', theme);
+            var theme = localStorage.getItem("customerPortalTheme") || "light";
+            document.documentElement.setAttribute("data-theme", theme);
+            document.documentElement.setAttribute("data-bs-theme", theme);
         })();
     </script>
 
-    <!-- Bootstrap (from the project), Bootstrap Icons and our font -->
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
-    <!-- The portal design (made by Nimesh, extended for dark mode and the other pages) -->
+    @if (useBootstrap)
+    {
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    }
+    <!-- Nimesh's portal design, then our additions (dark mode for everything, forms, charts) -->
     <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/app.css" asp-append-version="true" />
 </head>
 <body>
 
-@if (User.Identity.IsAuthenticated)
-{
     <div class="portal">
 
-        <!-- Sidebar: the links depend on the role -->
+        <!-- Sidebar -->
         <aside class="sidebar" id="sidebar">
 
             <div class="brand">
@@ -53,37 +54,27 @@
 
                 @if (User.IsInRole("Admin"))
                 {
-                    <a asp-controller="Dashboard" asp-action="Index" class="nav-link @(ctrl == "Dashboard" ? "active" : "")"><span><i class="bi bi-grid-1x2"></i></span> Dashboard</a>
-                    <a asp-controller="Users" asp-action="Index" class="nav-link @(ctrl == "Users" ? "active" : "")"><span><i class="bi bi-people"></i></span> Users</a>
-                    <a asp-controller="NoticeRecords" asp-action="Index" class="nav-link @(ctrl == "NoticeRecords" ? "active" : "")"><span><i class="bi bi-database"></i></span> Notice records</a>
+                    <a asp-controller="Dashboard" asp-action="Index" class="nav-link @(ctrl == "Dashboard" ? "active" : "")"><span>⌂</span> Dashboard</a>
+                    <a asp-controller="Users" asp-action="Index" class="nav-link @(ctrl == "Users" ? "active" : "")"><span>☺</span> Users</a>
+                    <a asp-controller="NoticeRecords" asp-action="Index" class="nav-link @(ctrl == "NoticeRecords" ? "active" : "")"><span>☰</span> Notice records</a>
                 }
                 else if (User.IsInRole("Employee"))
                 {
-                    <a asp-controller="Dashboard" asp-action="Index" class="nav-link @(ctrl == "Dashboard" ? "active" : "")"><span><i class="bi bi-grid-1x2"></i></span> Dashboard</a>
-                    <a asp-controller="Notices" asp-action="Index" class="nav-link @(ctrl == "Notices" ? "active" : "")"><span><i class="bi bi-search"></i></span> Search notices</a>
-                    <a asp-controller="Reviews" asp-action="Index" class="nav-link @(ctrl == "Reviews" || ctrl == "ReviewItems" || ctrl == "Reports" ? "active" : "")"><span><i class="bi bi-folder2-open"></i></span> My reviews</a>
-                    <a asp-controller="Sharing" asp-action="Index" class="nav-link @(ctrl == "Sharing" ? "active" : "")"><span><i class="bi bi-share"></i></span> Sharing</a>
-                    <a asp-controller="NoticeRecords" asp-action="Index" class="nav-link @(ctrl == "NoticeRecords" ? "active" : "")"><span><i class="bi bi-database"></i></span> Notice records</a>
+                    <a asp-controller="Dashboard" asp-action="Index" class="nav-link @(ctrl == "Dashboard" ? "active" : "")"><span>⌂</span> Dashboard</a>
+                    <a asp-controller="Notices" asp-action="Index" class="nav-link @(ctrl == "Notices" ? "active" : "")"><span>⌕</span> Search notices</a>
+                    <a asp-controller="Reviews" asp-action="Index" class="nav-link @(ctrl == "Reviews" || ctrl == "ReviewItems" || ctrl == "Reports" ? "active" : "")"><span>▤</span> My reviews</a>
+                    <a asp-controller="FindingSharing" asp-action="Index" class="nav-link @(ctrl == "FindingSharing" ? "active" : "")"><span>⇄</span> Sharing</a>
+                    <a asp-controller="NoticeRecords" asp-action="Index" class="nav-link @(ctrl == "NoticeRecords" ? "active" : "")"><span>☰</span> Notice records</a>
                 }
                 else
                 {
-                    <a asp-controller="CustomerAccess" asp-action="Index" class="nav-link @(ctrl == "CustomerAccess" && ViewContext.RouteData.Values["action"].ToString() == "Index" ? "active" : "")"><span><i class="bi bi-house"></i></span> Dashboard</a>
-                    <a asp-controller="CustomerAccess" asp-action="MyFindings" class="nav-link @(ctrl == "CustomerAccess" && (ViewContext.RouteData.Values["action"].ToString() == "MyFindings" || ViewContext.RouteData.Values["action"].ToString() == "Details" || ViewContext.RouteData.Values["action"].ToString() == "Notice") ? "active" : "")"><span><i class="bi bi-journal-text"></i></span> My Findings</a>
-                    <a asp-controller="CustomerAccess" asp-action="Notices" class="nav-link @(ctrl == "CustomerAccess" && ViewContext.RouteData.Values["action"].ToString() == "Notices" ? "active" : "")"><span><i class="bi bi-exclamation-triangle"></i></span> Notices</a>
+                    string act = ViewContext.RouteData.Values["action"].ToString();
+                    <a asp-controller="CustomerPortal" asp-action="Index" class="nav-link @(ctrl == "CustomerPortal" && act == "Index" ? "active" : "")"><span>⌂</span> Dashboard</a>
+                    <a asp-controller="CustomerPortal" asp-action="MyFindings" class="nav-link @(ctrl == "CustomerPortal" && (act == "MyFindings" || act == "Details" || act == "Notice") ? "active" : "")"><span>▤</span> My Findings</a>
+                    <a asp-controller="CustomerPortal" asp-action="Notices" class="nav-link @(ctrl == "CustomerPortal" && act == "Notices" ? "active" : "")"><span>♧</span> Notices</a>
                 }
 
             </nav>
-
-            <div class="sidebar-user">
-                <div class="avatar">@initial</div>
-                <div class="who">
-                    <div class="email">@email</div>
-                    <div class="role">@roleName</div>
-                </div>
-                <form asp-controller="Account" asp-action="Logout" method="post">
-                    <button type="submit" class="icon-btn" title="Log out"><i class="bi bi-box-arrow-right"></i></button>
-                </form>
-            </div>
 
             <div class="sidebar-footer">
                 Medical Device Safety Portal
@@ -91,27 +82,42 @@
 
         </aside>
 
-        <!-- Main area -->
+        <!-- Main Area -->
         <main class="main-area">
 
             <header class="topbar">
                 <div class="topbar-left">
-                    <button type="button" class="icon-btn menu-btn" id="menuButton" title="Menu"><i class="bi bi-list"></i></button>
+                    <span class="menu-icon" id="menuButton">☰</span>
                     <span class="portal-title">@portalTitle</span>
                 </div>
-                <div class="topbar-right">
-                    <button type="button" class="icon-btn theme-toggle" title="Switch light / dark mode"><i class="bi bi-moon-stars"></i></button>
+
+                <div class="profile">
+                    <button type="button"
+                            id="themeToggle"
+                            class="theme-toggle"
+                            aria-label="Switch to dark mode"
+                            title="Change theme">
+                        <span id="themeIcon">🌙</span>
+                        <span id="themeText">Dark Mode</span>
+                    </button>
+
+                    <div class="avatar">@initial</div>
+                    <span class="profile-role">@roleName</span>
+
+                    <form asp-controller="Account" asp-action="Logout" method="post" class="logout-form">
+                        <button type="submit" class="logout-button">Log out</button>
+                    </form>
                 </div>
             </header>
 
             <section class="page-content">
                 @if (TempData["Success"] != null)
                 {
-                    <div class="alert alert-success">@TempData["Success"]</div>
+                    <div class="flash success">@TempData["Success"]</div>
                 }
                 @if (TempData["Error"] != null)
                 {
-                    <div class="alert alert-danger">@TempData["Error"]</div>
+                    <div class="flash error">@TempData["Error"]</div>
                 }
                 @RenderBody()
             </section>
@@ -123,30 +129,15 @@
         </main>
 
     </div>
-}
-else
-{
-    <!-- Not logged in (login and register pages): simple top bar -->
-    <header class="public-bar">
-        <a class="brand" asp-controller="Home" asp-action="Index" style="text-decoration: none;">
-            <div class="brand-icon">♥</div>
-            <div>
-                <strong>Medical Device</strong>
-                <span>Safety Recall</span>
-            </div>
-        </a>
-        <div class="d-flex align-items-center gap-2">
-            <button type="button" class="icon-btn theme-toggle" title="Switch light / dark mode"><i class="bi bi-moon-stars"></i></button>
-            <a class="btn btn-sm btn-outline-light" asp-controller="Account" asp-action="Login">Log in</a>
-            <a class="btn btn-sm btn-primary" asp-controller="Account" asp-action="Register">Register</a>
-        </div>
-    </header>
 
-    @RenderBody()
-}
-
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+    @if (useBootstrap)
+    {
+        <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    }
     @await RenderSectionAsync("Scripts", required: false)
+
+    <!-- Nimesh's theme button script, then ours -->
+    <script src="~/js/dashboard.js" asp-append-version="true"></script>
+    <script src="~/js/app.js" asp-append-version="true"></script>
 </body>
 </html>

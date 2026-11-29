@@ -1,4 +1,4 @@
-﻿using Medical_Device_Safety_Recall.Models;
+using Medical_Device_Safety_Recall.Models;
 
 namespace Medical_Device_Safety_Recall.ViewModels
 {

@@ -22,6 +22,6 @@ namespace Medical_Device_Safety_Recall.Models
 
         // One review has many selected notices and many shares
         public List<ReviewNotice> Items { get; set; } = new List<ReviewNotice>();
-        public List<SharedFinding> Shares { get; set; } = new List<SharedFinding>();
+        public List<ReviewShare> Shares { get; set; } = new List<ReviewShare>();
     }
 }

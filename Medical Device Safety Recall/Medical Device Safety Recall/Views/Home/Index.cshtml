@@ -1,9 +1,9 @@
-﻿@{
+@{
     Layout = "_PublicLayout";
     ViewData["Title"] = "Home";
 }
 
-<!--ticker: a moving strip of sample notices -->
+<!-- ============ ticker: a moving strip of sample notices ============ -->
 <div class="ticker">
     <div class="ticker-label">LATEST NOTICES</div>
     <div class="ticker-track">
@@ -25,7 +25,7 @@
     </div>
 </div>
 
-<!-- top navigation  -->
+<!-- ============ top navigation ============ -->
 <header class="topnav">
     <div class="wrap">
         <a class="logo" href="#top">
@@ -44,14 +44,14 @@
         </nav>
 
         <div class="navright">
-            <button type="button" class="btn-h icon theme-toggle" title="Switch light / dark mode"><i class="bi bi-moon-stars"></i></button>
+            <button type="button" id="themeToggle" class="btn-h small" aria-label="Switch to dark mode" title="Change theme"><span id="themeIcon">🌙</span> <span id="themeText">Dark Mode</span></button>
             <a class="btn-h small" asp-controller="Account" asp-action="Login">Log in</a>
             <a class="btn-h small fill" asp-controller="Account" asp-action="Register">Register</a>
         </div>
     </div>
 </header>
 
-<!-- hero -->
+<!-- ============ hero ============ -->
 <section class="hero" id="top">
     <div class="wrap">
         <div>
@@ -62,7 +62,7 @@
                 and share the findings with the customers who need them.
             </p>
             <div class="cta-row">
-                <a class="btn-h fill" asp-controller="Account" asp-action="Login"><i class="bi bi-box-arrow-in-right"></i> Log in</a>
+                <a class="btn-h fill" asp-controller="Account" asp-action="Login">Log in</a>
                 <a class="btn-h" asp-controller="Account" asp-action="Register">Register as customer</a>
             </div>
 
@@ -135,7 +135,7 @@
     </div>
 </section>
 
-<!-- severity classes -->
+<!-- ============ severity classes ============ -->
 <section class="section" id="severity">
     <div class="wrap">
         <div class="section-head">
@@ -166,7 +166,7 @@
     </div>
 </section>
 
-<!-- workflow -->
+<!-- ============ workflow ============ -->
 <section class="section alt" id="workflow">
     <div class="wrap">
         <div class="section-head">
@@ -206,7 +206,7 @@
     </div>
 </section>
 
-<!-- who does what -->
+<!-- ============ who does what ============ -->
 <section class="section" id="roles">
     <div class="wrap">
         <div class="section-head">
@@ -236,7 +236,7 @@
     </div>
 </section>
 
-<!-- call to action -->
+<!-- ============ call to action ============ -->
 <section class="band">
     <div class="wrap">
         <h2>Ready to review the latest notices?</h2>
@@ -250,6 +250,5 @@
 <footer class="footer">
     <div class="wrap">
         <span>&copy; @DateTime.Now.Year Medical Device Safety Recall</span>
-        <span class="mono">ASP.NET Core MVC &middot; Entity Framework &middot; SQL Server</span>
     </div>
 </footer>

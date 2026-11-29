@@ -1,4 +1,4 @@
-﻿using Medical_Device_Safety_Recall.Data;
+using Medical_Device_Safety_Recall.Data;
 using Medical_Device_Safety_Recall.Models;
 using Medical_Device_Safety_Recall.ViewModels;
 using Microsoft.AspNetCore.Authorization;
@@ -38,8 +38,8 @@ namespace Medical_Device_Safety_Recall.Controllers
             }
             else
             {
-                // Customers have their own dashboard (made by Nimesh): CustomerAccess/Index
-                return RedirectToAction("Index", "CustomerAccess");
+                // Customers have their own dashboard (Nimesh's design): CustomerPortal/Index
+                return RedirectToAction("Index", "CustomerPortal");
             }
 
             return View(model);

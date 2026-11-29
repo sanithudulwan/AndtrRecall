@@ -1,4 +1,4 @@
-﻿using Medical_Device_Safety_Recall.Models;
+using Medical_Device_Safety_Recall.Models;
 using Medical_Device_Safety_Recall.ViewModels;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -40,11 +40,18 @@ namespace Medical_Device_Safety_Recall.Controllers
             }
 
             // The email is also the user name. Identity checks the password for us.
-            var result = await _signInManager.PasswordSignInAsync(
-                model.Email, model.Password, model.RememberMe, false);
+            // Resolve by email first. This avoids login failures when the submitted
+            // email casing differs from the stored user name.
+            var user = await _userManager.FindByEmailAsync(model.Email.Trim());
+            var result = user == null
+                ? Microsoft.AspNetCore.Identity.SignInResult.Failed
+                : await _signInManager.PasswordSignInAsync(
+                    user.UserName, model.Password, model.RememberMe, lockoutOnFailure: false);
 
             if (result.Succeeded)
             {
+                if (await _userManager.IsInRoleAsync(user, "Customer"))
+                    return RedirectToAction("Index", "CustomerPortal");
                 return RedirectToAction("Index", "Dashboard");
             }
 
@@ -82,11 +89,18 @@ namespace Medical_Device_Safety_Recall.Controllers
             if (result.Succeeded)
             {
                 // Everyone who registers here is a Customer. Employees cannot register.
-                await _userManager.AddToRoleAsync(user, "Customer");
+                var roleResult = await _userManager.AddToRoleAsync(user, "Customer");
+                if (!roleResult.Succeeded)
+                {
+                    await _userManager.DeleteAsync(user);
+                    foreach (var error in roleResult.Errors)
+                        ModelState.AddModelError("", error.Description);
+                    return View(model);
+                }
 
-                // Log the new customer in straight away
-                await _signInManager.SignInAsync(user, false);
-                return RedirectToAction("Index", "Dashboard");
+                // Log the new customer in and send them to the customer-specific portal.
+                await _signInManager.SignInAsync(user, isPersistent: false);
+                return RedirectToAction("Index", "CustomerPortal");
             }
 
             // Show errors such as "email already used" or "password too short"

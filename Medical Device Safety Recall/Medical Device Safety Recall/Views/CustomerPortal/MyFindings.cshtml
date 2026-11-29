@@ -1,0 +1,64 @@
+@model List<ReviewShare>
+@{
+    ViewData["Title"] = "My Findings";
+    ViewData["NoBootstrap"] = true;
+}
+
+<div class="dashboard-heading">
+    <div>
+        <h1>My Shared Findings</h1>
+        <p>View safety findings shared with your account.</p>
+    </div>
+</div>
+
+<div class="content-card">
+    <h2>Shared Findings</h2>
+    <p>Review the safety findings shared with your account.</p>
+
+    @if (Model.Count == 0)
+    {
+        <div class="feed-empty" style="margin-top: 16px;">Nothing has been shared with you yet.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="findings-table">
+                <thead>
+                    <tr>
+                        <th>Finding ID</th>
+                        <th>Device Name</th>
+                        <th>Finding Title</th>
+                        <th>Risk Level</th>
+                        <th>Shared Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (ReviewShare s in Model)
+                    {
+                        // The risk level is the highest priority among the notices of the finding
+                        string risk = s.RiskReview.Items.Any(i => i.Priority == "High") ? "High"
+                                    : s.RiskReview.Items.Any(i => i.Priority == "Medium") ? "Medium"
+                                    : s.RiskReview.Items.Count > 0 ? "Low" : "-";
+                        string device = s.RiskReview.Items.Count > 0 ? s.RiskReview.Items[0].Notice.DeviceName : "-";
+
+                        <tr>
+                            <td>F@(s.RiskReviewId.ToString("000"))</td>
+                            <td>@device</td>
+                            <td>@s.RiskReview.Title</td>
+                            <td>
+                                @if (risk == "High") { <span class="status-badge high">High</span> }
+                                else if (risk == "Medium") { <span class="status-badge medium">Medium</span> }
+                                else { <span class="status-badge">@risk</span> }
+                            </td>
+                            <td>@s.SharedAt.ToString("dd MMM yyyy")</td>
+                            <td>
+                                <a asp-controller="CustomerPortal" asp-action="Details" asp-route-id="@s.RiskReviewId" class="view-button">View</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

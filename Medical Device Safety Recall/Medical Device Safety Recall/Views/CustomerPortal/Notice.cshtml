@@ -1,0 +1,38 @@
+@model ReviewNotice
+@{
+    ViewData["Title"] = Model.Notice.Title;
+}
+
+<div class="dashboard-heading">
+    <div>
+        <h1>@Model.Notice.Title</h1>
+        <p>Reference @Model.Notice.ReferenceNo</p>
+    </div>
+
+    <a asp-controller="CustomerPortal" asp-action="Details" asp-route-id="@Model.RiskReviewId" class="view-button">← Back to finding</a>
+</div>
+
+<div class="dashboard-grid">
+    <section class="content-card">
+        <h3>Notice details</h3>
+        <dl class="row" style="margin: 16px 0 0;">
+            <dt class="col-sm-4">Device</dt><dd class="col-sm-8">@Model.Notice.DeviceName</dd>
+            <dt class="col-sm-4">Manufacturer</dt><dd class="col-sm-8">@Model.Notice.Manufacturer</dd>
+            <dt class="col-sm-4">Notice type</dt><dd class="col-sm-8">@Model.Notice.NoticeType</dd>
+            <dt class="col-sm-4">Severity</dt><dd class="col-sm-8">@Model.Notice.Severity</dd>
+            <dt class="col-sm-4">Country</dt><dd class="col-sm-8">@Model.Notice.Country</dd>
+            <dt class="col-sm-4">Published</dt><dd class="col-sm-8">@Model.Notice.DatePublished?.ToString("dd MMM yyyy")</dd>
+            <dt class="col-sm-4">Description</dt><dd class="col-sm-8">@Model.Notice.Description</dd>
+            <dt class="col-sm-4">Action required</dt><dd class="col-sm-8">@Model.Notice.ActionRequired</dd>
+            <dt class="col-sm-4">Company priority</dt><dd class="col-sm-8">@Model.Priority</dd>
+        </dl>
+    </section>
+
+    <section class="content-card">
+        <h3>Comments</h3>
+        <p>Company and customer comments</p>
+        <div style="margin-top: 16px;">
+            <partial name="_ItemComments" model="Model" />
+        </div>
+    </section>
+</div>

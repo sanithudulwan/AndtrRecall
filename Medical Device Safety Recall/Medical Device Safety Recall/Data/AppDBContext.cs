@@ -16,7 +16,7 @@ namespace Medical_Device_Safety_Recall.Data
         public DbSet<RiskReview> Reviews { get; set; }
         public DbSet<ReviewNotice> ReviewNotices { get; set; }
         public DbSet<Comment> Comments { get; set; }
-        public DbSet<SharedFinding> SharedFindings { get; set; }
+        public DbSet<ReviewShare> Shares { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -30,7 +30,7 @@ namespace Medical_Device_Safety_Recall.Data
             builder.Entity<Comment>().HasOne(c => c.Author).WithMany()
                 .HasForeignKey(c => c.AuthorId).OnDelete(DeleteBehavior.Restrict);
 
-            builder.Entity<SharedFinding>().HasOne(s => s.Customer).WithMany()
+            builder.Entity<ReviewShare>().HasOne(s => s.Customer).WithMany()
                 .HasForeignKey(s => s.CustomerId).OnDelete(DeleteBehavior.Restrict);
 
             builder.Entity<ReviewNotice>().HasOne(i => i.Notice).WithMany()

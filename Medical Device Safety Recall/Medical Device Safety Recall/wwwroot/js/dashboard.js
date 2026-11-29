@@ -1,34 +1,24 @@
-﻿
 document.addEventListener("DOMContentLoaded", function () {
-    const themeToggle = document.getElementById("themeToggle");
-    const themeIcon = document.getElementById("themeIcon");
-    const themeText = document.getElementById("themeText");
-
-    if (!themeToggle) return;
+    const root = document.documentElement;
+    const toggle = document.getElementById("themeToggle");
+    const icon = document.getElementById("themeIcon");
+    const label = document.getElementById("themeText");
 
     function applyTheme(theme) {
-        document.documentElement.setAttribute("data-theme", theme);
-
-        if (theme === "dark") {
-            themeIcon.textContent = "☀️";
-            themeText.textContent = "Light Mode";
-            themeToggle.setAttribute("aria-label", "Switch to light mode");
-        } else {
-            themeIcon.textContent = "🌙";
-            themeText.textContent = "Dark Mode";
-            themeToggle.setAttribute("aria-label", "Switch to dark mode");
-        }
-
-        localStorage.setItem("customerPortalTheme", theme);
+        const value = theme === "dark" ? "dark" : "light";
+        root.setAttribute("data-theme", value);
+        root.setAttribute("data-bs-theme", value);
+        if (icon) icon.textContent = value === "dark" ? "☀️" : "🌙";
+        if (label) label.textContent = value === "dark" ? "Light Mode" : "Dark Mode";
+        if (toggle) toggle.setAttribute("aria-label", value === "dark" ? "Switch to light mode" : "Switch to dark mode");
+        try { localStorage.setItem("customerPortalTheme", value); } catch (_) { /* storage may be disabled */ }
+        document.dispatchEvent(new CustomEvent("themechange", { detail: { theme: value } }));
     }
 
-    const savedTheme = localStorage.getItem("customerPortalTheme") || "light";
-    applyTheme(savedTheme);
-
-    themeToggle.addEventListener("click", function () {
-        const currentTheme =
-            document.documentElement.getAttribute("data-theme");
-
-        applyTheme(currentTheme === "dark" ? "light" : "dark");
+    let saved = "light";
+    try { saved = localStorage.getItem("customerPortalTheme") || "light"; } catch (_) {}
+    applyTheme(saved);
+    if (toggle) toggle.addEventListener("click", function () {
+        applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
     });
 });

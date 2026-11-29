@@ -1,5 +1,6 @@
 using Medical_Device_Safety_Recall.Models;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace Medical_Device_Safety_Recall.Data
 {
@@ -13,8 +14,16 @@ namespace Medical_Device_Safety_Recall.Data
             RoleManager<IdentityRole> roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
             UserManager<ApplicationUser> userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
 
-            // 1. Create the database and all tables from our C# model classes
-            context.Database.EnsureCreated();
+            // 1. Create the database and all tables from our C# model classes.
+            //    If the Migrations folder exists (Add-Migration was run) we use it, otherwise EnsureCreated() builds the tables.
+            if (context.Database.GetMigrations().Any())
+            {
+                context.Database.Migrate();
+            }
+            else
+            {
+                context.Database.EnsureCreated();
+            }
 
             // 2. Create the three roles
             string[] roles = { "Admin", "Employee", "Customer" };
@@ -70,7 +79,10 @@ namespace Medical_Device_Safety_Recall.Data
         {
             string path = Path.Combine(AppContext.BaseDirectory, "Data", "notices.csv");
             if (!File.Exists(path))
+                path = Path.Combine(Directory.GetCurrentDirectory(), "Data", "notices.csv");
+            if (!File.Exists(path))
             {
+                // Dataset is optional for startup; the application remains usable with an empty notice table.
                 return;
             }
 

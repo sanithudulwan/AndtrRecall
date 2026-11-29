@@ -1,0 +1,135 @@
+@model CustomerPortalNoticesViewModel
+@{
+    ViewData["Title"] = "Safety and Recall Notices";
+    ViewData["NoBootstrap"] = true;
+}
+
+<div class="dashboard-heading">
+    <div>
+        <h1>Safety and Recall Notices</h1>
+        <p>Review safety and recall information shared by the company.</p>
+    </div>
+</div>
+
+<!-- Notice Statistics -->
+<div class="stats-grid">
+
+    <div class="stat-card blue-card">
+        <div class="stat-icon">!</div>
+        <div>
+            <h2>@Model.SafetyNotices.Count</h2>
+            <p>Safety Notices</p>
+        </div>
+    </div>
+
+    <div class="stat-card red-card">
+        <div class="stat-icon">⚠</div>
+        <div>
+            <h2>@Model.RecallNotices.Count</h2>
+            <p>Recall Notices</p>
+        </div>
+    </div>
+
+    <div class="stat-card green-card">
+        <div class="stat-icon">✓</div>
+        <div>
+            <h2>@(Model.SafetyNotices.Count + Model.RecallNotices.Count)</h2>
+            <p>Total Notices</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- Safety Notices -->
+<section class="content-card notices-section">
+
+    <div class="section-heading">
+        <div>
+            <h3>Safety Notices</h3>
+            <p>Important medical device safety information</p>
+        </div>
+
+        <span class="notice-type safety-label">Safety</span>
+    </div>
+
+    <div class="notice-list">
+
+        @if (Model.SafetyNotices.Count == 0)
+        {
+            <div class="feed-empty">No safety notices in your findings.</div>
+        }
+
+        @foreach (ReviewNotice item in Model.SafetyNotices)
+        {
+            <div class="notice-item safety-item">
+
+                <div class="notice-symbol">!</div>
+
+                <div class="notice-details">
+                    <h4>@item.Notice.Title</h4>
+
+                    <p>@item.Notice.Description</p>
+
+                    <small>
+                        @item.Notice.ReferenceNo | @item.Notice.Manufacturer | @item.Notice.DatePublished?.ToString("dd MMMM yyyy") |
+                        <a asp-controller="CustomerPortal" asp-action="Notice" asp-route-itemId="@item.Id">Open notice</a>
+                    </small>
+                </div>
+
+                <span class="notice-type safety-label">Safety</span>
+
+            </div>
+        }
+
+    </div>
+
+</section>
+
+<!-- Recall Notices -->
+<section class="content-card notices-section">
+
+    <div class="section-heading">
+        <div>
+            <h3>Recall Notices</h3>
+            <p>Important product recall information</p>
+        </div>
+
+        <span class="notice-type recall-label">Recall</span>
+    </div>
+
+    <div class="notice-list">
+
+        @if (Model.RecallNotices.Count == 0)
+        {
+            <div class="feed-empty">No recall notices in your findings.</div>
+        }
+
+        @foreach (ReviewNotice item in Model.RecallNotices)
+        {
+            <div class="notice-item recall-item">
+
+                <div class="notice-symbol">⚠</div>
+
+                <div class="notice-details">
+                    <h4>@item.Notice.Title</h4>
+
+                    <p>@item.Notice.Description</p>
+
+                    <small>
+                        @item.Notice.ReferenceNo | @item.Notice.Manufacturer | @item.Notice.DatePublished?.ToString("dd MMMM yyyy") |
+                        <a asp-controller="CustomerPortal" asp-action="Notice" asp-route-itemId="@item.Id">Open notice</a>
+                    </small>
+                </div>
+
+                <span class="notice-type recall-label">Recall</span>
+
+            </div>
+        }
+
+    </div>
+
+</section>
+
+<div class="back-navigation">
+    <a asp-controller="CustomerPortal" asp-action="Index" class="action-button secondary-action">← Back to Dashboard</a>
+</div>

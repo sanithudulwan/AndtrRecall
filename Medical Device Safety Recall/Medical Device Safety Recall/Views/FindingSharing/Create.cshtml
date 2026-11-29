@@ -1,0 +1,50 @@
+@model ShareReviewViewModel
+@{
+    ViewData["Title"] = "Share a review";
+}
+
+<div class="dashboard-heading">
+    <div>
+        <h1>Share a review</h1>
+        <p>Choose one of your reviews and the customer who should see it.</p>
+    </div>
+</div>
+
+<div class="content-card form-card">
+
+    @if (Model.Reviews.Count == 0)
+    {
+        <div class="feed-empty">You have no reviews yet. <a asp-controller="Reviews" asp-action="Create">Create a review</a> first.</div>
+    }
+    else
+    {
+        <form asp-controller="FindingSharing" asp-action="Create" method="post">
+            <div class="mb-3">
+                <label asp-for="ReviewId" class="form-label"></label>
+                <select asp-for="ReviewId" class="form-select">
+                    <option value="">-- choose a review --</option>
+                    @foreach (RiskReview r in Model.Reviews)
+                    {
+                        <option value="@r.Id">@r.Title</option>
+                    }
+                </select>
+                <span asp-validation-for="ReviewId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CustomerId" class="form-label"></label>
+                <select asp-for="CustomerId" class="form-select">
+                    <option value="">-- choose a customer --</option>
+                    @foreach (ApplicationUser c in Model.Customers)
+                    {
+                        <option value="@c.Id">@c.FullName (@c.Company)</option>
+                    }
+                </select>
+                <span asp-validation-for="CustomerId" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Share</button>
+            <a class="btn btn-link" asp-controller="FindingSharing" asp-action="Index">Cancel</a>
+        </form>
+    }
+</div>

@@ -1,0 +1,179 @@
+@model CustomerPortalDashboardViewModel
+@{
+    ViewData["Title"] = "Customer Dashboard";
+    ViewData["NoBootstrap"] = true;   // only Nimesh's classes are used on this page
+}
+
+<div class="dashboard-heading">
+    <div>
+        <h1>Customer Dashboard</h1>
+        <p>Review findings and safety information shared with you.</p>
+    </div>
+
+    <span class="welcome-label">Welcome, @User.Identity.Name</span>
+</div>
+
+<!-- Statistics -->
+<div class="stats-grid">
+
+    <div class="stat-card blue-card">
+        <div class="stat-icon">↗</div>
+        <div>
+            <h2>@Model.SharedCount</h2>
+            <p>Shared Findings</p>
+        </div>
+    </div>
+
+    <div class="stat-card green-card">
+        <div class="stat-icon">✓</div>
+        <div>
+            <h2>@Model.ReviewedCount</h2>
+            <p>Reviewed Findings</p>
+        </div>
+    </div>
+
+    <div class="stat-card red-card">
+        <div class="stat-icon">!</div>
+        <div>
+            <h2>@Model.NoticeCount</h2>
+            <p>Safety Notices</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- Charts -->
+<div class="chart-grid two">
+    <section class="content-card">
+        <h3>Notice priority</h3>
+        <p>Priority set by the company for the notices in your findings</p>
+        <div class="chart-box"><canvas id="priorityChart"></canvas></div>
+    </section>
+    <section class="content-card">
+        <h3>Safety notices and recalls</h3>
+        <p>What kind of notices your findings contain</p>
+        <div class="chart-box"><canvas id="typeChart"></canvas></div>
+    </section>
+</div>
+
+<!-- Main Dashboard Grid -->
+<div class="dashboard-grid">
+
+    <!-- Shared Findings -->
+    <section class="content-card findings-section">
+
+        <div class="section-heading">
+            <div>
+                <h3>My Shared Findings</h3>
+                <p>Recently shared risk findings</p>
+            </div>
+
+            <a asp-controller="CustomerPortal" asp-action="MyFindings" class="text-link">View All</a>
+        </div>
+
+        @if (Model.RecentFindings.Count == 0)
+        {
+            <div class="feed-empty">Nothing has been shared with you yet.</div>
+        }
+        else
+        {
+            <div class="table-wrapper">
+                <table class="findings-table">
+                    <thead>
+                        <tr>
+                            <th>Finding</th>
+                            <th>Shared Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (ReviewShare s in Model.RecentFindings)
+                        {
+                            <tr>
+                                <td>
+                                    <strong>@s.RiskReview.Title</strong>
+                                    <small>@s.RiskReview.Items.Count notice(s) - prepared by @s.RiskReview.Employee.FullName</small>
+                                </td>
+                                <td>@s.SharedAt.ToString("dd MMM yyyy")</td>
+                                <td><span class="status shared">Shared</span></td>
+                                <td>
+                                    <a asp-controller="CustomerPortal" asp-action="Details" asp-route-id="@s.RiskReviewId" class="view-button">View</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="content-card quick-actions">
+
+        <h3>Quick Actions</h3>
+        <p>Access your information</p>
+
+        <a asp-controller="CustomerPortal" asp-action="MyFindings" class="action-button primary-action">
+            ▤ &nbsp; View Shared Findings
+        </a>
+
+        <a asp-controller="CustomerPortal" asp-action="Notices" class="action-button secondary-action">
+            ♧ &nbsp; View Safety Notices
+        </a>
+
+    </section>
+
+</div>
+
+<!-- Notices -->
+<section class="content-card notices-section">
+
+    <div class="section-heading">
+        <div>
+            <h3>Safety and Recall Notices</h3>
+            <p>Important information related to medical devices</p>
+        </div>
+
+        <a asp-controller="CustomerPortal" asp-action="Notices" class="text-link">View All Notices</a>
+    </div>
+
+    <div class="notice-list">
+
+        @if (Model.RecentNotices.Count == 0)
+        {
+            <div class="feed-empty">No notices yet. They appear when a finding is shared with you.</div>
+        }
+
+        @foreach (ReviewNotice item in Model.RecentNotices)
+        {
+            bool recall = item.Notice.NoticeType != null && item.Notice.NoticeType.Contains("Recall");
+
+            <div class="notice-item @(recall ? "recall-item" : "safety-item")">
+                <div class="notice-symbol">@(recall ? "⚠" : "!")</div>
+
+                <div class="notice-details">
+                    <h4>@item.Notice.Title</h4>
+                    <p>@item.Notice.DeviceName - @item.Notice.Manufacturer</p>
+                </div>
+
+                <span class="notice-type @(recall ? "recall-label" : "safety-label")">
+                    @(recall ? "Recall" : "Safety")
+                </span>
+            </div>
+        }
+
+    </div>
+
+</section>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="~/js/charts.js" asp-append-version="true"></script>
+    <script>
+        createChart('priorityChart', 'doughnut', @Json.Serialize(Model.PriorityChart.Labels), @Json.Serialize(Model.PriorityChart.Values), 'Notices');
+        createChart('typeChart', 'doughnut', @Json.Serialize(Model.TypeChart.Labels), @Json.Serialize(Model.TypeChart.Values), 'Notices');
+    </script>
+}

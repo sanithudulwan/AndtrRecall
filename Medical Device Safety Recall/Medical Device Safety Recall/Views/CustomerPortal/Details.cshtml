@@ -1,0 +1,39 @@
+@model RiskReview
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="dashboard-heading">
+    <div>
+        <h1>@Model.Title</h1>
+        <p>Prepared by @Model.Employee.FullName. @Model.Description</p>
+    </div>
+
+    <a asp-controller="CustomerPortal" asp-action="MyFindings" class="view-button">← My Findings</a>
+</div>
+
+@foreach (ReviewNotice item in Model.Items)
+{
+    bool recall = item.Notice.NoticeType != null && item.Notice.NoticeType.Contains("Recall");
+
+    <section class="content-card notices-section" style="margin-bottom: 20px;">
+
+        <div class="notice-item @(recall ? "recall-item" : "safety-item")">
+            <div class="notice-symbol">@(recall ? "⚠" : "!")</div>
+
+            <div class="notice-details">
+                <h4>@item.Notice.ReferenceNo - @item.Notice.Title</h4>
+                <p>@item.Notice.DeviceName | @item.Notice.Manufacturer | @item.Notice.Severity</p>
+                <small><a asp-controller="CustomerPortal" asp-action="Notice" asp-route-itemId="@item.Id">Open full notice</a></small>
+            </div>
+
+            <span class="notice-type @(recall ? "recall-label" : "safety-label")">@item.Priority priority</span>
+        </div>
+
+        <div style="margin-top: 16px;">
+            <!-- Comments and the comment box (US13, US14) -->
+            <partial name="_ItemComments" model="item" />
+        </div>
+
+    </section>
+}

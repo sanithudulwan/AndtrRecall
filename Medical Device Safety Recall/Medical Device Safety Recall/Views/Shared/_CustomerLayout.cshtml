@@ -5,10 +5,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>@ViewData["Title"] - Medical Device Safety Recall</title>
+    <script>(function(){try{var t=localStorage.getItem("customerPortalTheme")||"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.setAttribute("data-bs-theme",t);}catch(e){}})();</script>
 
     <link rel="stylesheet"
           href="~/css/dashboard.css"
           asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/app.css" asp-append-version="true" />
 </head>
 <body>
 
@@ -99,6 +101,7 @@
     @await RenderSectionAsync("Scripts", required: false)
 
     <script src="~/js/dashboard.js" asp-append-version="true"></script>
+    <script src="~/js/app.js" asp-append-version="true"></script>
 
 
 </body>

@@ -1,4 +1,4 @@
-﻿@model RiskReview
+@model RiskReview
 @{
     ViewData["Title"] = "Selected notices";
 }
@@ -28,20 +28,9 @@
                 @item.Notice.ReferenceNo - @item.Notice.Title
             </a>
             <span>
-                @if (item.Priority == "High")
-                {
-                    <span class="badge text-bg-danger">High priority</span>
-                }
-                else if (item.Priority == "Medium")
-                {
-
-                    <span class="badge text-bg-warning">Medium priority</span>
-                }
-                else
-                {
-
-                    <span class="badge text-bg-secondary">Low priority</span>
-                }
+                @if (item.Priority == "High") { <span class="badge text-bg-danger">High priority</span> }
+                else if (item.Priority == "Medium") { <span class="badge text-bg-warning">Medium priority</span> }
+                else { <span class="badge text-bg-secondary">Low priority</span> }
             </span>
         </div>
         <div class="card-body">

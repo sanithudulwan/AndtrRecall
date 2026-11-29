@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Medical Device Safety Recall</title>
+
+    <script>
+        (function () {
+            var theme = localStorage.getItem("customerPortalTheme") || "light";
+            document.documentElement.setAttribute("data-theme", theme);
+            document.documentElement.setAttribute("data-bs-theme", theme);
+        })();
+    </script>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/app.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="auth-page">
+
+        <header class="auth-topbar">
+            <a asp-controller="Home" asp-action="Index" class="brand" style="text-decoration: none; color: #fff;">
+                <div class="brand-icon">♥</div>
+                <div>
+                    <strong>Medical Device</strong>
+                    <span>Safety Recall</span>
+                </div>
+            </a>
+
+            <div class="auth-actions">
+                <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to dark mode" title="Change theme">
+                    <span id="themeIcon">🌙</span>
+                    <span id="themeText">Dark Mode</span>
+                </button>
+                <a asp-controller="Account" asp-action="Login" class="auth-link">Log in</a>
+                <a asp-controller="Account" asp-action="Register" class="auth-link fill">Register</a>
+            </div>
+        </header>
+
+        @RenderBody()
+
+    </div>
+
+    <script src="~/js/dashboard.js" asp-append-version="true"></script>
+    <script src="~/js/app.js" asp-append-version="true"></script>
+</body>
+</html>
