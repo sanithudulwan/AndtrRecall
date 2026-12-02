@@ -1,254 +1,270 @@
 @{
     Layout = "_PublicLayout";
-    ViewData["Title"] = "Home";
+    ViewData["Title"] = "Medical Device Safety Recall";
 }
 
-<!-- ============ ticker: a moving strip of sample notices ============ -->
-<div class="ticker">
-    <div class="ticker-label">LATEST NOTICES</div>
-    <div class="ticker-track">
-        <div class="ticker-move">
-            <span><b class="c1">CLASS I</b> Infusion pump software error may cause over-infusion - Medira Systems</span>
-            <span><b class="c2">CLASS II</b> Insulin pen needle hub may detach - GlucoCare</span>
-            <span><b class="c1">CLASS I</b> Defibrillator battery depletes earlier than indicated - Cardion Medical</span>
-            <span><b class="c3">CLASS III</b> Blood glucose meter displays incorrect units - GlucoCare</span>
-            <span><b class="c1">CLASS I</b> Ventilator alarm speaker failure - Respira Health</span>
-            <span><b class="c2">CLASS II</b> Syringe plunger sticking in cold storage - Medira Systems</span>
-            <!-- the same list again, so the strip loops without a gap -->
-            <span><b class="c1">CLASS I</b> Infusion pump software error may cause over-infusion - Medira Systems</span>
-            <span><b class="c2">CLASS II</b> Insulin pen needle hub may detach - GlucoCare</span>
-            <span><b class="c1">CLASS I</b> Defibrillator battery depletes earlier than indicated - Cardion Medical</span>
-            <span><b class="c3">CLASS III</b> Blood glucose meter displays incorrect units - GlucoCare</span>
-            <span><b class="c1">CLASS I</b> Ventilator alarm speaker failure - Respira Health</span>
-            <span><b class="c2">CLASS II</b> Syringe plunger sticking in cold storage - Medira Systems</span>
-        </div>
-    </div>
-</div>
+<main class="public-home" id="top">
+    <header class="site-header">
+        <div class="home-container header-inner">
+            <a class="brand" asp-controller="Home" asp-action="Index" aria-label="Medical Device Safety Recall home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 48 48"><rect x="3" y="3" width="42" height="42" rx="14"/><path d="M24 12v24M12 24h24"/></svg>
+                </span>
+                <span class="brand-copy">
+                    <strong>ANDTR<span>RECALL</span></strong>
+                    <small>MEDICAL DEVICE SAFETY PLATFORM</small>
+                </span>
+            </a>
 
-<!-- ============ top navigation ============ -->
-<header class="topnav">
-    <div class="wrap">
-        <a class="logo" href="#top">
-            <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
-                <rect x="3" y="3" width="36" height="36" fill="#ffc800" stroke="currentColor" stroke-width="2.5" transform="rotate(45 21 21)" />
-                <rect x="19.2" y="11" width="3.6" height="13" fill="#111" />
-                <rect x="19.2" y="27" width="3.6" height="3.6" fill="#111" />
-            </svg>
-            <span class="word">Medical Device<br />Safety Recall<small>ANDTR RISK PLATFORM</small></span>
-        </a>
+            <button type="button" class="nav-menu-toggle" id="navMenuToggle"
+                    aria-controls="mainNavigation" aria-expanded="false" aria-label="Open navigation">
+                <span></span><span></span><span></span>
+            </button>
 
-        <nav class="navlinks">
-            <a href="#severity">Severity classes</a>
-            <a href="#workflow">How it works</a>
-            <a href="#roles">Who does what</a>
-        </nav>
+            <nav class="main-nav" id="mainNavigation" aria-label="Main navigation">
+                <a class="active" href="#overview">Overview</a>
+                <a href="#severity">Risk classes</a>
+                <a href="#workflow">How it works</a>
+                <a href="#access">Access</a>
+            </nav>
 
-        <div class="navright">
-            <button type="button" id="themeToggle" class="btn-h small" aria-label="Switch to dark mode" title="Change theme"><span id="themeIcon">🌙</span> <span id="themeText">Dark Mode</span></button>
-            <a class="btn-h small" asp-controller="Account" asp-action="Login">Log in</a>
-            <a class="btn-h small fill" asp-controller="Account" asp-action="Register">Register</a>
-        </div>
-    </div>
-</header>
-
-<!-- ============ hero ============ -->
-<section class="hero" id="top">
-    <div class="wrap">
-        <div>
-            <div class="eyebrow">NOTICE &nbsp;/&nbsp; REVIEW &nbsp;/&nbsp; SHARE</div>
-            <h1>Recall data, <mark>ready for action.</mark></h1>
-            <p class="lead">
-                Search medical device safety and recall notices, build risk reviews with your team
-                and share the findings with the customers who need them.
-            </p>
-            <div class="cta-row">
-                <a class="btn-h fill" asp-controller="Account" asp-action="Login">Log in</a>
-                <a class="btn-h" asp-controller="Account" asp-action="Register">Register as customer</a>
-            </div>
-
-            <div class="specs">
-                <div><b>03</b><span>User roles</span></div>
-                <div><b>03</b><span>Severity classes</span></div>
-                <div><b>15</b><span>User stories</span></div>
+            <div class="header-actions">
+                <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to dark mode" title="Change theme">
+                    <span id="themeIcon" aria-hidden="true">☾</span>
+                    <span id="themeText">Dark mode</span>
+                </button>
+                <a class="header-login" asp-controller="Account" asp-action="Login">Log in</a>
+                <a class="header-register" asp-controller="Account" asp-action="Register">Get started <span aria-hidden="true">↗</span></a>
             </div>
         </div>
+    </header>
 
-        <!-- Drawing: an infusion pump under inspection, with a recall tag (SVG) -->
-        <div class="art">
-            <svg viewBox="0 0 520 440" role="img" aria-label="Infusion pump with a Class I recall tag">
-                <defs>
-                    <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
-                        <path d="M26 0H0V26" fill="none" stroke="#1d2b40" stroke-width="1" />
-                    </pattern>
-                </defs>
-                <rect width="520" height="440" fill="#0b1626" />
-                <rect width="520" height="440" fill="url(#grid)" />
-
-                <!-- corner marks -->
-                <path d="M14 34V14H34M486 14H506V34M506 406V426H486M34 426H14V406" fill="none" stroke="#ffc800" stroke-width="3" />
-
-                <!-- pole and IV tube -->
-                <rect x="392" y="60" width="8" height="330" fill="#2b3b52" />
-                <path d="M300 150 C 350 150, 360 110, 396 110" fill="none" stroke="#7fd1e8" stroke-width="5" stroke-linecap="round" />
-                <rect x="372" y="64" width="48" height="30" rx="6" fill="#16314f" stroke="#7fd1e8" stroke-width="2" />
-                <circle cx="396" cy="79" r="5" fill="#7fd1e8" />
-
-                <!-- pump body -->
-                <rect x="70" y="86" width="240" height="290" rx="16" fill="#e8edf2" />
-                <rect x="70" y="86" width="240" height="40" rx="16" fill="#cfd8e1" />
-                <text x="90" y="112" font-family="monospace" font-size="13" font-weight="bold" fill="#33425a">VITAFLOW 300</text>
-                <circle cx="284" cy="106" r="7" fill="#d7263d" />
-                <circle cx="284" cy="106" r="13" fill="#d7263d" opacity="0.25" />
-
-                <!-- screen with heartbeat line -->
-                <rect x="92" y="140" width="196" height="112" rx="8" fill="#08121f" />
-                <polyline points="104,214 134,214 146,176 160,230 174,190 186,214 276,214" fill="none" stroke="#3be68d" stroke-width="3" stroke-linejoin="round" />
-                <text x="104" y="164" font-family="monospace" font-size="12" fill="#3be68d">FLOW 125 ml/h</text>
-                <text x="104" y="242" font-family="monospace" font-size="10" fill="#ffc800">! ALARM CLEARED</text>
-
-                <!-- keys -->
-                <rect x="96" y="276" width="56" height="26" rx="6" fill="#aeb9c6" />
-                <rect x="162" y="276" width="56" height="26" rx="6" fill="#aeb9c6" />
-                <rect x="228" y="276" width="56" height="26" rx="6" fill="#f25c05" />
-                <rect x="96" y="316" width="188" height="36" rx="6" fill="#33425a" />
-                <text x="190" y="339" text-anchor="middle" font-family="monospace" font-size="12" fill="#e8edf2">START / STOP</text>
-
-                <!-- warning tag -->
-                <line x1="300" y1="190" x2="372" y2="262" stroke="#ffc800" stroke-width="2" stroke-dasharray="6 5" />
-                <g transform="translate(330 240)">
-                    <rect width="170" height="130" fill="#f8f6f0" stroke="#ffc800" stroke-width="3" />
-                    <rect width="170" height="30" fill="#d7263d" />
-                    <text x="12" y="21" font-family="monospace" font-size="13" font-weight="bold" fill="#fff">CLASS I - RECALL</text>
-                    <polygon points="22,92 42,56 62,92" fill="#ffc800" stroke="#111" stroke-width="2" />
-                    <rect x="40" y="68" width="4" height="12" fill="#111" /><rect x="40" y="84" width="4" height="4" fill="#111" />
-                    <rect x="78" y="56" width="76" height="6" fill="#33425a" />
-                    <rect x="78" y="70" width="60" height="6" fill="#9aa7b6" />
-                    <rect x="78" y="84" width="68" height="6" fill="#9aa7b6" />
-                    <text x="12" y="116" font-family="monospace" font-size="10" fill="#5a6676">REF FSN-2024-001</text>
-                </g>
-
-                <!-- measurement lines -->
-                <path d="M70 396H310M70 390V402M310 390V402" fill="none" stroke="#7fd1e8" stroke-width="1.5" />
-                <text x="190" y="416" text-anchor="middle" font-family="monospace" font-size="11" fill="#7fd1e8">INSPECT: SOFTWARE v4.1 - UPDATE TO v4.2</text>
-            </svg>
-        </div>
-    </div>
-</section>
-
-<!-- ============ severity classes ============ -->
-<section class="section" id="severity">
-    <div class="wrap">
-        <div class="section-head">
-            <div>
-                <div class="eyebrow">01 &nbsp;/&nbsp; SEVERITY</div>
-                <h2>Know the risk at a glance</h2>
+    <section class="hero-section" id="overview">
+        <div class="hero-glow hero-glow-one"></div>
+        <div class="hero-glow hero-glow-two"></div>
+        <div class="home-container hero-grid">
+            <div class="hero-copy">
+                <div class="eyebrow"><span class="eyebrow-pulse"></span> MEDICAL DEVICE SAFETY &amp; RECALL MANAGEMENT</div>
+                <h1>Make every safety notice <span>matter.</span></h1>
+                <p class="hero-lead">
+                    A clearer way to find medical device recall notices, assess risk,
+                    coordinate reviews and share actionable findings with customers.
+                </p>
+                <div class="hero-actions">
+                    <a class="button-primary" asp-controller="Account" asp-action="Login">Access your workspace <span aria-hidden="true">→</span></a>
+                    <a class="button-secondary" href="#workflow">Explore the process <span aria-hidden="true">↓</span></a>
+                </div>
+                <div class="hero-assurance">
+                    <span class="assurance-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
+                    </span>
+                    <span><strong>One connected workflow</strong><small>From notice discovery to customer response</small></span>
+                </div>
             </div>
-            <p>Every notice carries a class. Employees search and filter by it, and charts on the dashboard show how many notices fall in each class.</p>
-        </div>
 
-        <div class="sev">
-            <div class="sev-row sev-1">
-                <div class="sev-tag">Class I<small>SERIOUS RISK</small></div>
-                <div class="sev-text"><p><strong>Could cause serious harm or death.</strong><span>Act immediately: stop use, update or return the device.</span></p></div>
-                <div class="sev-eg">e.g. defibrillator battery, infusion pump over-infusion</div>
-            </div>
-            <div class="sev-row sev-2">
-                <div class="sev-tag">Class II<small>MODERATE RISK</small></div>
-                <div class="sev-text"><p><strong>May cause temporary or reversible harm.</strong><span>Review the affected lots and follow the corrective action.</span></p></div>
-                <div class="sev-eg">e.g. needle hub detaching, plunger sticking</div>
-            </div>
-            <div class="sev-row sev-3">
-                <div class="sev-tag">Class III<small>LOW RISK</small></div>
-                <div class="sev-text"><p><strong>Unlikely to cause harm.</strong><span>Inform users and update instructions or labelling.</span></p></div>
-                <div class="sev-eg">e.g. unclear on-screen units, leaflet updates</div>
+            <div class="hero-visual" aria-label="Illustration of the recall management workspace">
+                <div class="visual-orbit orbit-a"></div>
+                <div class="visual-orbit orbit-b"></div>
+                <div class="workspace-window">
+                    <div class="window-top">
+                        <div class="window-brand"><span class="window-brand-dot"></span> Recall workspace</div>
+                        <div class="window-controls"><i></i><i></i><i></i></div>
+                    </div>
+                    <div class="window-body">
+                        <aside class="mock-sidebar">
+                            <div class="mock-side-logo">A</div>
+                            <span class="mock-side-item selected">▦</span>
+                            <span class="mock-side-item">⌕</span>
+                            <span class="mock-side-item">▤</span>
+                            <span class="mock-side-item">♧</span>
+                        </aside>
+                        <div class="mock-content">
+                            <div class="mock-welcome">
+                                <div><small>SAFETY OVERVIEW</small><strong>Recall intelligence</strong></div>
+                                <span class="mock-date">Workspace</span>
+                            </div>
+                            <div class="mock-metrics">
+                                <div class="mock-metric"><span>Notice library</span><b>Explore</b><i class="metric-blue">↗</i></div>
+                                <div class="mock-metric"><span>Risk reviews</span><b>Assess</b><i class="metric-purple">◇</i></div>
+                                <div class="mock-metric"><span>Shared findings</span><b>Coordinate</b><i class="metric-teal">✓</i></div>
+                            </div>
+                            <div class="mock-panel">
+                                <div class="mock-panel-heading"><strong>Notice review flow</strong><span>WORKSPACE</span></div>
+                                <div class="mock-row"><span class="mock-status status-high"></span><span class="mock-row-name">Identify safety notice</span><small>01</small></div>
+                                <div class="mock-row"><span class="mock-status status-mid"></span><span class="mock-row-name">Assess relevance and risk</span><small>02</small></div>
+                                <div class="mock-row"><span class="mock-status status-low"></span><span class="mock-row-name">Share findings with customer</span><small>03</small></div>
+                            </div>
+                            <div class="mock-bottom"><span>NOTICE</span><span>REVIEW</span><span>SHARE</span><span>RESPOND</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="floating-note note-top"><span class="note-check">✓</span><span><b>Structured reviews</b><small>Keep decisions together</small></span></div>
+                <div class="floating-note note-bottom"><span class="note-shield">✦</span><span><b>Clear risk context</b><small>Classify at a glance</small></span></div>
             </div>
         </div>
-    </div>
-</section>
-
-<!-- ============ workflow ============ -->
-<section class="section alt" id="workflow">
-    <div class="wrap">
-        <div class="section-head">
-            <div>
-                <div class="eyebrow">02 &nbsp;/&nbsp; WORKFLOW</div>
-                <h2>From notice to customer feedback</h2>
-            </div>
-            <p>One shared workspace: the company's findings and the customer's comments stay together.</p>
+        <div class="home-container hero-bottom">
+            <div class="hero-bottom-line"></div>
+            <span>NOTICE DISCOVERY</span><span>RISK ASSESSMENT</span><span>TEAM COLLABORATION</span><span>CUSTOMER FEEDBACK</span>
         </div>
+    </section>
 
-        <div class="flow">
-            <div class="flow-step">
-                <div class="no">01</div>
-                <h3>Search</h3>
-                <p>Find the notices that matter by keyword, manufacturer or severity.</p>
-                <span class="role-tag">Employee</span>
-            </div>
-            <div class="flow-step">
-                <div class="no">02</div>
-                <h3>Review</h3>
-                <p>Select notices, set a priority and write why each one is relevant.</p>
-                <span class="role-tag">Employee</span>
-            </div>
-            <div class="flow-step">
-                <div class="no">03</div>
-                <h3>Share</h3>
-                <p>Share a saved review with one customer. Only that customer can open it.</p>
-                <span class="role-tag">Employee</span>
-            </div>
-            <div class="flow-step">
-                <div class="no">04</div>
-                <h3>Respond</h3>
-                <p>The customer reads the findings and replies with their own comments.</p>
-                <span class="role-tag cust">Customer</span>
+    <section class="intro-section">
+        <div class="home-container intro-grid">
+            <div class="section-kicker"><span>01</span> THE PLATFORM</div>
+            <div class="intro-content">
+                <h2>Safety information,<br><span>connected to action.</span></h2>
+                <p>
+                    ANDTR Recall brings the key stages of medical device safety review into one
+                    organised workspace. Teams can search notices, create risk reviews, share
+                    relevant findings and keep customer feedback connected to the review.
+                </p>
+                <div class="feature-grid">
+                    <article class="feature-card">
+                        <span class="feature-icon icon-blue">⌕</span>
+                        <h3>Find notices</h3>
+                        <p>Search and filter safety notices by relevant details and severity.</p>
+                    </article>
+                    <article class="feature-card">
+                        <span class="feature-icon icon-violet">◇</span>
+                        <h3>Review risk</h3>
+                        <p>Build focused reviews, prioritise notices and record findings.</p>
+                    </article>
+                    <article class="feature-card">
+                        <span class="feature-icon icon-teal">↗</span>
+                        <h3>Share securely</h3>
+                        <p>Share selected findings with the intended customer.</p>
+                    </article>
+                    <article class="feature-card">
+                        <span class="feature-icon icon-blue">✓</span>
+                        <h3>Capture feedback</h3>
+                        <p>Keep customer comments alongside the shared findings.</p>
+                    </article>
+                </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- ============ who does what ============ -->
-<section class="section" id="roles">
-    <div class="wrap">
-        <div class="section-head">
-            <div>
-                <div class="eyebrow">03 &nbsp;/&nbsp; ACCESS</div>
-                <h2>Who can do what</h2>
+    <section class="severity-section" id="severity">
+        <div class="home-container">
+            <div class="section-heading">
+                <div><div class="section-kicker"><span>02</span> UNDERSTAND THE CLASSIFICATION</div><h2>Recognise the level<br><span>of risk.</span></h2></div>
+                <p>Recall notices are grouped into three severity classes. The classification helps teams understand the level of concern and decide what needs review.</p>
             </div>
-            <p>Customers register themselves. Employee accounts are created by the administrator.</p>
+            <div class="severity-grid">
+                <article class="severity-card severity-one">
+                    <div class="severity-card-top"><span>CLASS</span><strong>I</strong><span class="severity-indicator">HIGH</span></div>
+                    <h3>Serious risk</h3>
+                    <p>Could cause serious harm or death. Requires immediate attention and action in line with the notice.</p>
+                    <div class="severity-rule"></div><small>PRIORITY · IMMEDIATE REVIEW</small>
+                </article>
+                <article class="severity-card severity-two">
+                    <div class="severity-card-top"><span>CLASS</span><strong>II</strong><span class="severity-indicator">MODERATE</span></div>
+                    <h3>Moderate risk</h3>
+                    <p>May cause temporary or reversible harm. Review affected devices and follow the stated corrective action.</p>
+                    <div class="severity-rule"></div><small>PRIORITY · REVIEW &amp; FOLLOW UP</small>
+                </article>
+                <article class="severity-card severity-three">
+                    <div class="severity-card-top"><span>CLASS</span><strong>III</strong><span class="severity-indicator">LOW</span></div>
+                    <h3>Lower risk</h3>
+                    <p>Unlikely to cause harm. Review the notice and communicate any required information or updates.</p>
+                    <div class="severity-rule"></div><small>PRIORITY · TRACK &amp; INFORM</small>
+                </article>
+            </div>
+            <p class="severity-note">Always follow the instructions and recommended actions stated in the original safety notice.</p>
         </div>
+    </section>
 
-        <div class="sheet-wrap">
-            <table class="sheet">
-                <thead>
-                    <tr><th>Capability</th><th>Customer</th><th>Employee</th><th>Admin</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>Search safety and recall notices</td><td><span class="no">-</span></td><td><span class="yes"></span></td><td><span class="no">-</span></td></tr>
-                    <tr><td>Build, prioritise and comment on risk reviews</td><td><span class="no">-</span></td><td><span class="yes"></span></td><td><span class="no">-</span></td></tr>
-                    <tr><td>Share findings with a customer</td><td><span class="no">-</span></td><td><span class="yes"></span></td><td><span class="no">-</span></td></tr>
-                    <tr><td>Open findings shared with them</td><td><span class="yes"></span></td><td><span class="no">-</span></td><td><span class="no">-</span></td></tr>
-                    <tr><td>Comment on shared findings</td><td><span class="yes"></span></td><td><span class="no">-</span></td><td><span class="no">-</span></td></tr>
-                    <tr><td>Add and update notice records</td><td><span class="no">-</span></td><td><span class="yes"></span></td><td><span class="yes"></span></td></tr>
-                    <tr><td>Create employee accounts and manage users</td><td><span class="no">-</span></td><td><span class="no">-</span></td><td><span class="yes"></span></td></tr>
-                </tbody>
-            </table>
+    <section class="workflow-section" id="workflow">
+        <div class="home-container">
+            <div class="section-heading workflow-heading">
+                <div><div class="section-kicker"><span>03</span> A CONNECTED PROCESS</div><h2>From notice to<br><span>shared understanding.</span></h2></div>
+                <p>Each step has a clear purpose, helping employees and customers stay aligned throughout the review process.</p>
+            </div>
+            <div class="workflow-track">
+                <article class="workflow-step"><div class="step-number">01</div><div class="step-icon">⌕</div><h3>Discover</h3><p>Employees search and filter medical device safety notices.</p><span class="step-role">EMPLOYEE</span></article>
+                <article class="workflow-step"><div class="step-number">02</div><div class="step-icon">◇</div><h3>Assess</h3><p>Relevant notices are selected, prioritised and documented in a review.</p><span class="step-role">EMPLOYEE</span></article>
+                <article class="workflow-step"><div class="step-number">03</div><div class="step-icon">↗</div><h3>Communicate</h3><p>Saved findings are shared with the intended customer.</p><span class="step-role">EMPLOYEE</span></article>
+                <article class="workflow-step"><div class="step-number">04</div><div class="step-icon">✓</div><h3>Respond</h3><p>Customers view shared findings and add their comments.</p><span class="step-role customer-role">CUSTOMER</span></article>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- ============ call to action ============ -->
-<section class="band">
-    <div class="wrap">
-        <h2>Ready to review the latest notices?</h2>
-        <div class="cta-row" style="margin: 0;">
-            <a class="btn-h fill" asp-controller="Account" asp-action="Login">Log in</a>
-            <a class="btn-h" asp-controller="Account" asp-action="Register">Register</a>
+    <section class="access-section" id="access">
+        <div class="home-container access-grid">
+            <div class="access-copy">
+                <div class="section-kicker"><span>04</span> ROLE-BASED ACCESS</div>
+                <h2>The right access<br><span>for every role.</span></h2>
+                <p>Role-based access keeps responsibilities clear across administrators, employees and customers.</p>
+                <a class="text-link" asp-controller="Account" asp-action="Login">Continue to your workspace <span>→</span></a>
+            </div>
+            <div class="role-list">
+                <article class="role-card"><span class="role-symbol">A</span><div><h3>Administrator</h3><p>Manage users, employee accounts and notice records.</p></div><span class="role-arrow">↗</span></article>
+                <article class="role-card"><span class="role-symbol">E</span><div><h3>Employee</h3><p>Search notices, prepare risk reviews and share findings.</p></div><span class="role-arrow">↗</span></article>
+                <article class="role-card"><span class="role-symbol">C</span><div><h3>Customer</h3><p>View findings shared with them and provide comments.</p></div><span class="role-arrow">↗</span></article>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<footer class="footer">
-    <div class="wrap">
-        <span>&copy; @DateTime.Now.Year Medical Device Safety Recall</span>
-    </div>
-</footer>
+    <section class="closing-section">
+        <div class="home-container closing-inner">
+            <div class="closing-mark" aria-hidden="true">+</div>
+            <div><div class="closing-kicker">ANDTR RECALL WORKSPACE</div><h2>Bring clarity to every<br><span>safety review.</span></h2><p>Sign in to continue your medical device safety workflow.</p></div>
+            <div class="closing-actions">
+                <a class="button-primary" asp-controller="Account" asp-action="Login">Log in to your account <span>→</span></a>
+                <a class="closing-register" asp-controller="Account" asp-action="Register">Register as a customer</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="home-container footer-inner">
+            <a class="brand footer-brand" asp-controller="Home" asp-action="Index">
+                <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="3" y="3" width="42" height="42" rx="14"/><path d="M24 12v24M12 24h24"/></svg></span>
+                <span class="brand-copy"><strong>ANDTR<span>RECALL</span></strong><small>MEDICAL DEVICE SAFETY PLATFORM</small></span>
+            </a>
+            <span class="footer-note">A connected workspace for medical device safety and recall management.</span>
+            <span class="copyright">© @DateTime.Now.Year ANDTR Recall</span>
+        </div>
+    </footer>
+</main>
+
+<script>
+    (function () {
+        var menuButton = document.getElementById("navMenuToggle");
+        var navigation = document.getElementById("mainNavigation");
+
+        if (!menuButton || !navigation) return;
+
+        function closeMenu() {
+            navigation.classList.remove("is-open");
+            menuButton.classList.remove("is-open");
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.setAttribute("aria-label", "Open navigation");
+        }
+
+        menuButton.addEventListener("click", function () {
+            var isOpen = navigation.classList.toggle("is-open");
+            menuButton.classList.toggle("is-open", isOpen);
+            menuButton.setAttribute("aria-expanded", isOpen ? "true" : "false");
+            menuButton.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+        });
+
+        navigation.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navigation.querySelectorAll("a").forEach(function (item) {
+                    item.classList.remove("active");
+                });
+                link.classList.add("active");
+                closeMenu();
+            });
+        });
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") closeMenu();
+        });
+
+        window.addEventListener("resize", function () {
+            if (window.innerWidth > 800) closeMenu();
+        });
+    })();
+</script>
