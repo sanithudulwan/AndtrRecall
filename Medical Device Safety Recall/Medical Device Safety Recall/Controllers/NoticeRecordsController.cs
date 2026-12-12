@@ -29,7 +29,7 @@ namespace Medical_Device_Safety_Recall.Controllers
                                       || n.Manufacturer.Contains(search));
             }
 
-            List<Notice> notices = await query.OrderByDescending(n => n.DatePublished).Take(100).ToListAsync();
+            List<Notice> notices = await query.OrderByDescending(n => n.DatePublished).ToListAsync();
             ViewBag.Search = search;
             return View(notices);
         }

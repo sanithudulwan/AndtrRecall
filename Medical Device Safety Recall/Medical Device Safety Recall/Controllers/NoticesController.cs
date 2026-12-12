@@ -46,7 +46,6 @@ namespace Medical_Device_Safety_Recall.Controllers
             // Newest first, show at most 100 so the page stays fast
             List<Notice> results = await query
                 .OrderByDescending(n => n.DatePublished)
-                .Take(100)
                 .ToListAsync();
 
             // Extra data for the page (dropdown lists, remembered search text)

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Medical Device Safety Recall")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+35055d5c0270508ad491a4f380914725d7cc1726")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+79f5422c9087d37832ec6291470062131b795586")]
 [assembly: System.Reflection.AssemblyProductAttribute("Medical Device Safety Recall")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Medical Device Safety Recall")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

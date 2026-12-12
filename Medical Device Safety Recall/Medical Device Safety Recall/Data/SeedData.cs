@@ -42,11 +42,10 @@ namespace Medical_Device_Safety_Recall.Data
             await CreateUser(userManager, "customer1@andtr.com", "Casey Customer", "HospitalCo", "Customer123!", "Customer");
             await CreateUser(userManager, "customer2@andtr.com", "Jordan Customer", "ClinicCare", "Customer123!", "Customer");
 
-            // 4. Load the notices from the CSV file (only when the Notices table is empty)
-            if (!context.Notices.Any())
-            {
-                LoadNotices(context);
-            }
+            // 4. Replace unlinked AI demo notices and import the lecturer's FDA dataset.
+            //    Existing notices already used in reviews are preserved to protect review history.
+            await RemoveUnlinkedDemoNotices(context);
+            await ImportNotices(context);
         }
 
         private static async Task CreateUser(UserManager<ApplicationUser> userManager, string email,
@@ -71,79 +70,137 @@ namespace Medical_Device_Safety_Recall.Data
             }
         }
 
-        // Reads Data/notices.csv. Column order must be:
-        // ReferenceNo, Title, DeviceName, Manufacturer, NoticeType, Severity, Country,
-        // DatePublished, Description, ActionRequired
-        // (If your real dataset has a different column order, change the numbers below.)
-        private static void LoadNotices(AppDBContext context)
+        // Imports the lecturer-provided FDA recall dataset from Data/notices.csv.
+        // Import is repeatable: existing FDA records are detected and are not duplicated.
+        private static async Task ImportNotices(AppDBContext context)
         {
             string path = Path.Combine(AppContext.BaseDirectory, "Data", "notices.csv");
             if (!File.Exists(path))
                 path = Path.Combine(Directory.GetCurrentDirectory(), "Data", "notices.csv");
+
             if (!File.Exists(path))
-            {
-                // Dataset is optional for startup; the application remains usable with an empty notice table.
                 return;
-            }
 
-            string[] lines = File.ReadAllLines(path);
+            List<Notice> existingNotices = await context.Notices.AsNoTracking().ToListAsync();
+            HashSet<string> existingKeys = existingNotices
+                .Select(CreateNoticeKey)
+                .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
-            // Start at 1 to skip the header line
+            string[] lines = await File.ReadAllLinesAsync(path);
+            List<Notice> newNotices = new List<Notice>();
+
+            // First line contains the CSV column headings.
             for (int i = 1; i < lines.Length; i++)
             {
-                List<string> c = SplitCsvLine(lines[i]);
-                if (c.Count < 10)
+                if (string.IsNullOrWhiteSpace(lines[i]))
+                    continue;
+
+                List<string> columns = SplitCsvLine(lines[i]);
+                if (columns.Count < 10 || string.IsNullOrWhiteSpace(columns[0]))
+                    continue;
+
+                Notice notice = new Notice
                 {
-                    continue;   // skip broken lines
+                    ReferenceNo = columns[0].Trim(),
+                    Title = columns[1].Trim(),
+                    DeviceName = columns[2].Trim(),
+                    Manufacturer = columns[3].Trim(),
+                    NoticeType = columns[4].Trim(),
+                    Severity = columns[5].Trim(),
+                    Country = columns[6].Trim(),
+                    Description = columns[8].Trim(),
+                    ActionRequired = columns[9].Trim()
+                };
+
+                if (DateTime.TryParseExact(
+                    columns[7].Trim(),
+                    "yyyy-MM-dd",
+                    System.Globalization.CultureInfo.InvariantCulture,
+                    System.Globalization.DateTimeStyles.None,
+                    out DateTime publishedDate))
+                {
+                    notice.DatePublished = publishedDate;
                 }
 
-                Notice notice = new Notice();
-                notice.ReferenceNo = c[0];
-                notice.Title = c[1];
-                notice.DeviceName = c[2];
-                notice.Manufacturer = c[3];
-                notice.NoticeType = c[4];
-                notice.Severity = c[5];
-                notice.Country = c[6];
-                notice.Description = c[8];
-                notice.ActionRequired = c[9];
-
-                DateTime date;
-                if (DateTime.TryParse(c[7], out date))
-                {
-                    notice.DatePublished = date;
-                }
-
-                context.Notices.Add(notice);
+                string key = CreateNoticeKey(notice);
+                if (existingKeys.Add(key))
+                    newNotices.Add(notice);
             }
 
-            context.SaveChanges();
+            if (newNotices.Count > 0)
+            {
+                await context.Notices.AddRangeAsync(newNotices);
+                await context.SaveChangesAsync();
+            }
         }
 
-        // Splits one CSV line into columns. Commas inside "quotes" are kept in the text.
+        // Remove the old AI-generated FSN demo records only when no review uses them.
+        // This prevents breaking existing review records or foreign-key relationships.
+        private static async Task RemoveUnlinkedDemoNotices(AppDBContext context)
+        {
+            List<Notice> demoNotices = await context.Notices
+                .Where(n => n.ReferenceNo.StartsWith("FSN-2024-"))
+                .ToListAsync();
+
+            foreach (Notice notice in demoNotices)
+            {
+                bool isUsedInReview = await context.ReviewNotices
+                    .AnyAsync(item => item.NoticeId == notice.Id);
+
+                if (!isUsedInReview)
+                    context.Notices.Remove(notice);
+            }
+
+            await context.SaveChangesAsync();
+        }
+
+        // A stable key prevents the same lecturer dataset row being imported on every startup.
+        private static string CreateNoticeKey(Notice notice)
+        {
+            return string.Join("|",
+                notice.ReferenceNo ?? "",
+                notice.Title ?? "",
+                notice.DeviceName ?? "",
+                notice.Manufacturer ?? "",
+                notice.DatePublished?.ToString("yyyy-MM-dd") ?? "",
+                notice.Description ?? "");
+        }
+
+        // Parses comma-separated values, including commas and escaped quotes inside quoted fields.
         private static List<string> SplitCsvLine(string line)
         {
             List<string> result = new List<string>();
-            string current = "";
+            System.Text.StringBuilder current = new System.Text.StringBuilder();
             bool inQuotes = false;
 
-            foreach (char ch in line)
+            for (int i = 0; i < line.Length; i++)
             {
+                char ch = line[i];
+
                 if (ch == '"')
                 {
-                    inQuotes = !inQuotes;
+                    if (inQuotes && i + 1 < line.Length && line[i + 1] == '"')
+                    {
+                        current.Append('"');
+                        i++;
+                    }
+                    else
+                    {
+                        inQuotes = !inQuotes;
+                    }
                 }
                 else if (ch == ',' && !inQuotes)
                 {
-                    result.Add(current.Trim());
-                    current = "";
+                    result.Add(current.ToString().Trim());
+                    current.Clear();
                 }
                 else
                 {
-                    current += ch;
+                    current.Append(ch);
                 }
             }
-            result.Add(current.Trim());
+
+            result.Add(current.ToString().Trim());
             return result;
         }
     }
