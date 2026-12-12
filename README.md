@@ -17,7 +17,7 @@ Medical Device Safety Recall/          solution folder
 - C# and ASP.NET Core MVC (.NET 10), Visual Studio 2026
 - Entity Framework Core (code first) with SQL Server LocalDB
 - ASP.NET Core Identity for register, login and roles (Admin, Employee, Customer)
-- Portal design by Nimesh (`wwwroot/css/dashboard.css`) with a **light / dark mode** button, graphical dashboards (Chart.js) and an own design for the Home page
+- Portal design  (`wwwroot/css/dashboard.css`) with a **light / dark mode** button, graphical dashboards (Chart.js) and an own design for the Home page
 
 ## How to run
 1. Open `Medical Device Safety Recall/Medical Device Safety Recall.slnx` in Visual Studio 2026.
