@@ -47,4 +47,4 @@ Put your CSV in `Data/notices.csv` (same column order as the sample, first line 
 | Nimesh Madushanka | US10 Share Findings, US11 Access Shared Findings, US12 Restrict Customer Access (+ the portal design) | Sharing, CustomerAccess |
 | Yowan Widanage | US13 View Company Comments, US14 Add Customer Comments, US15 Generate Reports | CustomerComments, Reports, _ItemComments |
 
-More help is in the `docs` folder.
+
