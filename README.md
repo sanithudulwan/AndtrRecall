@@ -7,7 +7,6 @@ Customers can view the shared findings and add their own comments.
 ## Repository layout
 ```
 README.md
-docs/                                  guides, ERD, viva questions, what each member did
 Medical Device Safety Recall/          solution folder
   Medical Device Safety Recall.slnx    open this in Visual Studio 2026
   Medical Device Safety Recall/        the web project (Controllers, Models, ViewModels, Views, Data, wwwroot)
