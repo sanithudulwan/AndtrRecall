@@ -7,7 +7,6 @@ Customers can view the shared findings and add their own comments.
 ## Repository layout
 ```
 README.md
-docs/                                  guides, ERD, viva questions, what each member did
 Medical Device Safety Recall/          solution folder
   Medical Device Safety Recall.slnx    open this in Visual Studio 2026
   Medical Device Safety Recall/        the web project (Controllers, Models, ViewModels, Views, Data, wwwroot)
@@ -17,7 +16,7 @@ Medical Device Safety Recall/          solution folder
 - C# and ASP.NET Core MVC (.NET 10), Visual Studio 2026
 - Entity Framework Core (code first) with SQL Server LocalDB
 - ASP.NET Core Identity for register, login and roles (Admin, Employee, Customer)
-- Portal design by Nimesh (`wwwroot/css/dashboard.css`) with a **light / dark mode** button, graphical dashboards (Chart.js) and an own design for the Home page
+- Portal design  (`wwwroot/css/dashboard.css`) with a **light / dark mode** button, graphical dashboards (Chart.js) and an own design for the Home page
 
 ## How to run
 1. Open `Medical Device Safety Recall/Medical Device Safety Recall.slnx` in Visual Studio 2026.
@@ -47,4 +46,3 @@ Put your CSV in `Data/notices.csv` (same column order as the sample, first line 
 | Nimesh Madushanka | US10 Share Findings, US11 Access Shared Findings, US12 Restrict Customer Access (+ the portal design) | Sharing, CustomerAccess |
 | Yowan Widanage | US13 View Company Comments, US14 Add Customer Comments, US15 Generate Reports | CustomerComments, Reports, _ItemComments |
 
-More help is in the `docs` folder.
